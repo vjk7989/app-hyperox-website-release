@@ -1,0 +1,871 @@
+# HyperOx docs
+
+> HyperOx is a desktop terminal multiplexer for Claude Code, Codex and other coding agents. It is an interface for agentic security and observability.
+
+# Install HyperOx on Windows, macOS and Linux
+
+Source: https://app.hyper0x.org/docs/installation/
+
+## What you need
+
+| System | Needs |
+|---|---|
+| Windows | Windows 10 or 11, 64-bit |
+| macOS | A Mac with Apple silicon. Intel Macs are not supported |
+| Linux | x86_64 or ARM64, a desktop session and a graphics driver with Vulkan support. Built on Ubuntu 22.04, so older systems may not run it |
+
+Git is needed for the Changes panel and worktrees, and SSH for remote machines. You install the agents (Claude Code, Codex and so on) yourself. HyperOx can install OpenCode for you on the welcome screens.
+
+## Install with one command
+
+1. Pick your system in the box at the top of this page.
+2. Copy the command.
+3. Paste it into a terminal and press Enter.
+4. Open HyperOx from the Start menu or your apps, or run `h0x-ade`.
+
+You don't need administrator rights.
+
+## What the script does
+
+1. Reads the latest release from GitHub.
+2. Downloads the app for your system and checks its checksum.
+3. Installs `h0x-core`, the background program that runs your terminals, if you don't have it. It installs the version the release asks for.
+4. Uses `h0x-core` to check the release signature on the download. Nothing from the app download is unpacked before that check passes.
+5. Puts the app in place and adds it to your menu.
+
+On a first install, `h0x-core` itself is downloaded from GitHub over HTTPS and checked by its checksum, not by a signature.
+
+### Where things go
+
+| System | App | h0x-core | Also |
+|---|---|---|---|
+| Windows | `%LOCALAPPDATA%\Programs\h0x-ade` | `%LOCALAPPDATA%\Programs\h0x-core` | Start menu entry HyperOx. The app folder is added to your user PATH |
+| macOS | `~/Applications/HyperOx.app` | `~/.local/bin/h0x-core` | A link at `~/.local/bin/h0x-ade` |
+| Linux | `~/.local/share/h0x-ade` | `~/.local/bin/h0x-core` | A link at `~/.local/bin/h0x-ade`, a launcher entry and an icon |
+
+On macOS and Linux the script tells you if `~/.local/bin` is not on your PATH. Add it to run `h0x-ade` from a terminal.
+
+The script needs `curl` and `tar`. Windows 10 version 1803 or newer already has both.
+
+## Download it instead
+
+Get a file from the [latest release](https://github.com/buckleson/h0x-ADE-Releases/releases/latest):
+
+| System | File | Then |
+|---|---|---|
+| Windows | `HyperOx-Setup-x64.exe` | Run it. It installs for your user only, with `h0x-core` |
+| macOS | `HyperOx-macos-aarch64.dmg` | Open it and move HyperOx to Applications |
+| Linux | `h0x-ade-linux-x86_64.tar.gz` or `h0x-ade-linux-aarch64.tar.gz` | Unpack it and run `h0x-ade`. The command above also adds a menu entry, so it is the easier way |
+
+If HyperOx starts and can't find `h0x-core`, it shows "HyperOx needs h0x-core". Press **Install it for me**.
+
+Downloads may not be code-signed, so Windows or macOS can warn you before the first start.
+
+### If macOS says HyperOx is damaged
+
+Only if macOS shows that message, run this in Terminal. It removes the download mark and signs the app on your Mac, so do it only for a file you got from the release page above. If you dragged the app to the system Applications folder, use `/Applications/HyperOx.app` instead.
+
+```sh
+xattr -dr com.apple.quarantine ~/Applications/HyperOx.app && codesign --force --deep --sign - ~/Applications/HyperOx.app
+```
+
+## Update
+
+HyperOx looks for updates by itself and tells you in the corner. See [Updates](https://app.hyper0x.org/docs/updates/). Running the install command again also updates the app.
+
+## Uninstall
+
+If you turned on **Start HyperOx at login**, turn it off first. Then stop your terminals, because closing the window does not stop them. In a terminal outside HyperOx, run this, then quit HyperOx:
+
+```sh
+h0x-core server stop
+```
+
+**Windows, installed with `HyperOx-Setup-x64.exe`:** open Windows Settings, then Apps, and uninstall **HyperOx**. It removes the app, its PATH entries and the `h0x-core` that the installer put there.
+
+**All other installs** have no uninstaller. Delete what the table under [Where things go](#where-things-go) lists.
+
+### What stays behind
+
+Your settings and your terminal history stay on the computer after uninstalling. Delete these folders if you want them gone. Terminal history can contain secrets.
+
+| What | Windows | macOS and Linux |
+|---|---|---|
+| Settings, keys, layouts, themes, mods, to-do lists | `%USERPROFILE%\.config\h0x-ade` | `~/.config/h0x-ade` |
+| Terminal history and logs | `%LOCALAPPDATA%\h0x-core` | `~/.local/state/h0x-core` |
+| Core settings | `%APPDATA%\h0x-core` | `~/.config/h0x-core` |
+
+# First launch
+
+Source: https://app.hyper0x.org/docs/first-launch/
+
+## Sign in, or skip
+
+The first screen says **Welcome to HyperOx**.
+
+1. Tick **I agree to the Terms and Privacy Policy**. You need to tick it even if you skip signing in.
+2. Press **Sign in with your browser** to use Google, GitHub or email, or press **Skip sign-in**.
+
+You don't need an account. Spaces, terminals and agents work without one. Pairing a phone or Telegram needs you to sign in. You can sign in later in **Settings → Profile**.
+
+Read the [Terms](https://pavii.tech/hyperox/terms) and the [Privacy Policy](https://pavii.tech/hyperox/privacy). [Privacy and data](https://app.hyper0x.org/docs/privacy/) says what HyperOx sends.
+
+> Usage analytics is on by default and includes the text of your prompts to agents, with secrets removed. You can turn it off in **Settings → Info**.
+
+## The welcome window
+
+A **Welcome to HyperOx** window opens over the app, with four pages.
+
+1. **HyperOx runs your terminals in the background.** Close the app and your agents keep working. Pick the appearance and size here.
+2. **Add your other machines.** Choose a host from your SSH settings, or press **Not now**.
+3. **Choose your panels.** Turn **Files**, **Changes**, **Sessions** and **To-do** on or off. You can also let HyperOx install OpenCode, a free coding agent.
+4. **Make it yours.** It asks once how you found HyperOx, which you can skip, and shows the key for the command palette. Press **Open a space** to start.
+
+## Your first space
+
+1. Open a space. It starts with a terminal.
+2. Go to your project folder in that terminal.
+3. Start an agent, for example `claude` or `codex`. You need to have it installed.
+
+Next: [Spaces, tabs and panes](https://app.hyper0x.org/docs/spaces-tabs-panes/).
+
+# Spaces, tabs and split panes for coding agents
+
+Source: https://app.hyper0x.org/docs/spaces-tabs-panes/
+
+## The parts of the window
+
+- **Sidebar**, on the left: your spaces, grouped by machine, and your agents.
+- **Tab bar**, at the top: the tabs of the space you are in, the **+** menu, **Workspaces** and the panel buttons.
+- **Panes**: the terminals in the current tab.
+- **Panel**, on the right: Files, Changes, To-do or Sessions.
+
+A space is usually one project. It holds tabs, and a tab holds one or more panes.
+
+## Spaces
+
+1. Press Ctrl+Shift+N (macOS: Cmd+N) for a new space.
+2. Its terminals start in the folder of the terminal you were in.
+3. Right-click the space to **Rename** or **Close** it.
+
+Closing a space ends its terminals. HyperOx asks first.
+
+## Tabs
+
+Press **+** to open the menu. Choose **Terminal**, an agent, or **New space**. Ctrl+Shift+T (macOS: Cmd+T) opens a terminal tab.
+
+## Panes
+
+- Split right: Ctrl+Shift+O (macOS: Cmd+D).
+- Split down: Ctrl+Shift+E (macOS: Cmd+Shift+D).
+- Zoom one pane to fill the tab: Ctrl+Shift+Z (macOS: Cmd+Shift+Enter).
+- Right-click a pane for **Copy**, **Paste**, **Split right**, **Split down**, **Zoom** and **Close pane**.
+
+## Find anything
+
+The command palette lists every action with its key: Ctrl+Shift+P (macOS: Cmd+Shift+P). **Go to…** jumps to a tab, space or agent: Ctrl+Shift+K (macOS: Cmd+P). All keys are on the [shortcuts page](https://app.hyper0x.org/docs/shortcuts/).
+
+## Closing the window keeps your terminals
+
+Your terminals run in `h0x-core`, not in the window. Close HyperOx and your agents keep working. Open it again and they are where you left them, as long as the computer is on.
+
+## Workspaces
+
+A workspace saves the whole window: its spaces, tabs, splits and each agent's session.
+
+1. Press the **Workspaces** button in the tab bar.
+2. Press **New…** and give it a name, or **Save over** an old one.
+3. Later, open **Workspaces** and pick it to restore.
+
+You can keep five. A space on a machine that is not connected is skipped when you restore.
+
+# Run several coding agents in parallel
+
+Source: https://app.hyper0x.org/docs/running-agents/
+
+## Start an agent
+
+HyperOx runs the agents you have installed. It does not include them.
+
+- Press **+** in the tab bar and choose an agent under **Start an agent**.
+- Or press a slot key. It starts the agent in a new tab.
+- Or type the agent's command in any terminal.
+
+| Slot | Keys | Agent |
+|---|---|---|
+| 1 | Ctrl+Shift+1 | Claude Code |
+| 2 | Ctrl+Shift+2 | Codex |
+| 3 | Ctrl+Shift+3 | OpenCode |
+| 4 | Ctrl+Shift+4 | Gemini CLI |
+| 5 to 9 | Ctrl+Shift+5 to 9 | Your own |
+
+The slot keys are the same on Windows, Linux and macOS.
+
+## Add your own agent
+
+1. Open **Settings → Agents**.
+2. Add an agent with a name and the command that starts it.
+3. It appears in the **+** menu and the command palette, in the next free slot.
+
+## See what each agent is doing
+
+The **Agents** list in the sidebar shows **Needs you**, **Working**, **Done** and **Idle**. Sort it by **Priority** or **Grouped by space**, and use **Pin to the top** for the ones you watch. A sound and a desktop notification tell you when an agent needs you or finishes. Change that in **Settings → Alerts**.
+
+- Alt+Down and Alt+Up move to the next or previous agent (macOS: Cmd+] and Cmd+[).
+
+> Status appears only for agents that report it themselves. HyperOx does not guess it from the screen. An agent that doesn't report, an older version, or an agent inside tmux may show no status.
+
+## Helpers started by an agent
+
+An agent can start a helper with `h0x-core run`. The helper is listed under the agent that started it. Click it to peek at its terminal. In terminal text, Ctrl+click (macOS: Cmd+click) on a live terminal address opens the same peek.
+
+## Sessions: pick up where you left off
+
+Open the **Sessions** panel to see past agent sessions in the space's folder. It reads sessions from Claude Code, Codex, OpenCode, Gemini CLI and some others.
+
+- A session's menu has **Resume**, **Resume in new tab**, **Pin**, **Rename**, **Copy resume command**, **Show file** and **Delete**.
+- **Delete** asks whether to remove it from HyperOx only or delete it completely.
+- **Resume all agents** brings back the agent panes of the space, for example after a restart.
+
+## Restart and auto-resume
+
+Right-click a terminal:
+
+- **Restart agent** stops an idle agent and resumes the same session, for example after an agent updates itself. It does not work in the Windows Command Prompt. If it can't be done safely, nothing is typed and HyperOx tells you why.
+- **Auto-resume** is on for each terminal unless you turn it off.
+
+To open HyperOx when you log in, turn on **Start HyperOx at login** in **Settings → Look**.
+
+# Files and changes
+
+Source: https://app.hyper0x.org/docs/files-and-changes/
+
+Open a panel with its button in the tab bar. Each space remembers which panel it had. Choose which panels you have on the welcome screens. You can open the welcome window again from the command palette.
+
+## Files
+
+1. Open **Files** to see the folder tree.
+2. Click a file to open it in the editor. It saves by itself, or press Ctrl+S (macOS: Cmd+S).
+3. Make a new file or folder from the panel.
+
+If a file changes on disk while you edit it, HyperOx asks you to **Reload** or **Keep mine**. Files on remote machines are read-only. The list shows up to 500 entries per folder and 5,000 in total.
+
+## Changes
+
+1. Open **Changes** in a folder that uses Git.
+2. Select a file to see its diff.
+3. Type in **Commit message** and press **Commit**.
+
+> **Commit** adds every change in the folder, including new files, and then commits. It does not push. Read the list before you press it.
+
+## Worktrees
+
+A worktree is a second checkout of the same repository, so two agents can work without touching each other's files.
+
+1. Right-click a space in a Git folder and choose **New worktree**.
+2. Type a branch name.
+3. Run an agent in the new space.
+4. When you are done, right-click it and choose **Merge worktree**, then **Remove worktree**.
+
+**Open worktree** opens one you made earlier. Removing a worktree with uncommitted changes loses them, and HyperOx warns you.
+
+## To-do
+
+Open **To-do** in the tab bar, or press Ctrl+Shift+J (macOS: Cmd+Shift+J).
+
+- Type in **Add a task** and press Enter. A task can have steps.
+- **+ List** adds another list. The lists are the same in every space.
+- Each list is a Markdown file in the `todo` folder of your HyperOx settings folder, so your agent can read and update it.
+
+Turn the panel off in **Settings → Look → To-do list**. Your files stay.
+
+# Keyboard shortcuts
+
+Source: https://app.hyper0x.org/docs/shortcuts/
+
+Windows and Linux use the same keys. Plain Ctrl+letter goes to the program in your terminal, except Ctrl+V for pasting an image.
+
+## App
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| Command palette | Ctrl+Shift+P | Cmd+Shift+P |
+| Go to a tab, space or agent | Ctrl+Shift+K | Cmd+P |
+| Shortcut help | Ctrl+Shift+/ | Cmd+/ or Cmd+Shift+/ |
+| Settings | Ctrl+, | Cmd+, |
+| Quit | Ctrl+Shift+Q | Cmd+Q |
+| Hide HyperOx | None | Cmd+H |
+| Hide other apps | None | Cmd+Option+H |
+
+## Spaces
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| New space | Ctrl+Shift+N | Cmd+N |
+| Rename space | Shift+F2 | Shift+F2 |
+| Go to space 1 to 9 | Alt+1 to 9 | Ctrl+1 to 9 |
+| Next space | Ctrl+Shift+PageDown | Cmd+Option+] |
+| Previous space | Ctrl+Shift+PageUp | Cmd+Option+[ |
+
+## Tabs
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| New tab | Ctrl+Shift+T | Cmd+T |
+| Close tab | Ctrl+Shift+W | Cmd+W |
+| Rename tab | F2 | F2 |
+| Go to tab 1 to 9 | Ctrl+1 to 9 | Cmd+1 to 9 |
+| Next tab | Ctrl+Tab or Ctrl+PageDown or Alt+] | Ctrl+Tab or Cmd+Shift+] |
+| Previous tab | Ctrl+Shift+Tab or Ctrl+PageUp or Alt+[ | Ctrl+Shift+Tab or Cmd+Shift+[ |
+
+## Agents
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| Start the agent in slot 1 to 9, in a new tab | Ctrl+Shift+1 to 9 | Ctrl+Shift+1 to 9 |
+| Next agent | Alt+Down | Cmd+] |
+| Previous agent | Alt+Up | Cmd+[ |
+
+## Panes
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| Split right | Ctrl+Shift+O | Cmd+D |
+| Split down | Ctrl+Shift+E | Cmd+Shift+D |
+| Close pane | Ctrl+Shift+X | Cmd+Shift+W |
+| Zoom pane | Ctrl+Shift+Z | Cmd+Shift+Enter |
+| Focus the pane to the left | Alt+Left or Alt+H | Cmd+Option+Left |
+| Focus the pane to the right | Alt+Right or Alt+L | Cmd+Option+Right |
+| Focus the pane above | Alt+K | Cmd+Option+Up |
+| Focus the pane below | Alt+J | Cmd+Option+Down |
+| Swap with the pane to the left | Alt+Shift+H | Cmd+Option+Shift+Left |
+| Swap with the pane to the right | Alt+Shift+L | Cmd+Option+Shift+Right |
+| Swap with the pane above | Alt+Shift+K | Cmd+Option+Shift+Up |
+| Swap with the pane below | Alt+Shift+J | Cmd+Option+Shift+Down |
+
+## View
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| Show or hide the sidebar | Ctrl+Shift+B | Cmd+B |
+| Switch layout | Ctrl+Shift+L | Cmd+Shift+L |
+| To-do panel | Ctrl+Shift+J | Cmd+Shift+J |
+| Zoom in | Ctrl+= or Ctrl++ | Cmd+= or Cmd++ |
+| Zoom out | Ctrl+- | Cmd+- |
+| Reset zoom | Ctrl+0 | Cmd+0 |
+
+## In a terminal
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| Find | Ctrl+Shift+F | Cmd+F |
+| Copy | Ctrl+Shift+C or Ctrl+Insert | Cmd+C |
+| Paste | Ctrl+Shift+V or Shift+Insert | Cmd+V |
+| Paste a clipboard image as a saved file path | Ctrl+V | Ctrl+V |
+| Delete the word before the cursor | Ctrl+Backspace | Option+Backspace |
+| Move one word left | Ctrl+Left | Option+Left |
+| Move one word right | Ctrl+Right | Option+Right |
+| Go to the start of the line | None | Cmd+Left |
+| Go to the end of the line | None | Cmd+Right |
+| Delete to the start of the line | None | Cmd+Backspace |
+
+## Inside panels and dialogs
+
+| Action | Windows and Linux | macOS |
+|---|---|---|
+| Close Settings or a dialog | Esc | Esc |
+| Save the file in the editor | Ctrl+S | Cmd+S |
+| Open a file, or peek at a terminal address, in terminal text | Ctrl+click | Cmd+click |
+| Close the selected tab in **Go to…** | Ctrl+D | Ctrl+D |
+| Merge, in the worktree list | Ctrl+M | Ctrl+M |
+| To-do: tick a task, edit it | Space, Enter | Space, Enter |
+| To-do: new task | N or Ctrl+Enter | N or Ctrl+Enter |
+| To-do: new step, switch list | Shift+Enter, Ctrl+L | Shift+Enter, Ctrl+L |
+
+While the To-do panel has focus, Alt+Up and Alt+Down reorder tasks and do not switch agents.
+
+## Change a shortcut
+
+There is no shortcut editor in the app. Keys are in `keys.json` in your HyperOx settings folder, `~/.config/h0x-ade/keys.json` on every system (on Windows, under your user folder). HyperOx reloads it as soon as you save.
+
+The file holds **all** your keys, so change or add lines in it. Don't replace it with only your own.
+
+For example, to also zoom a pane with Ctrl+Shift+Y, add this line inside `"global"`, followed by a comma:
+
+```json
+"ctrl-shift-y": "pane.zoom",
+```
+
+The start of the file then looks like this:
+
+```json
+{
+  "global": {
+    "ctrl-shift-y": "pane.zoom",
+    "alt-1": "space.select:1",
+```
+
+On macOS use names such as `cmd-shift-y`. To give a key back to the program in the terminal, set it to `"terminal"` in the `"terminal"` section. `h0x-ade commands` lists the actions you can use.
+
+> Once you edit `keys.json`, HyperOx never changes it, so keys added in later versions don't appear in it. Add them by hand, or reset.
+
+## Reset key
+
+Ctrl+Alt+Shift+Esc (macOS: Ctrl+Option+Shift+Esc) brings back the default layout and keys. Your old files are renamed, not deleted. This key can't be changed.
+
+On macOS, **Settings → Keyboard** also sets how the Option key behaves in terminals.
+
+# Look and feel
+
+Source: https://app.hyper0x.org/docs/look-and-feel/
+
+Open **Settings** with Ctrl+, (macOS: Cmd+,), then **Look**.
+
+## Theme
+
+Under **Appearance**, choose **System**, **Light** or **Dark**. Under **Theme**, pick one for the current layout. Each layout keeps its own light and dark theme.
+
+## Layout
+
+- **HyperOx**, the default: spaces and agents on the left, panels on the right.
+- **Terminals**: tabs in the title bar and little else.
+- **HyperOx 98**: an old-desktop look.
+
+Switch in **Settings → Look → Layout**, or press Ctrl+Shift+L (macOS: Cmd+Shift+L).
+
+## Size, fonts and terminal options
+
+- **Zoom** makes everything bigger or smaller.
+- **Terminal font** and **Interface font**.
+- **Scrollback lines per pane**: 10,000 unless you change it.
+- **Let programs copy to the clipboard**: off unless you turn it on.
+- **Keep this PC awake while agents work**.
+
+## Mods
+
+A mod is a piece of JavaScript that adds or changes part of HyperOx, such as a panel. You can ask your agent to write one.
+
+A mod that did not ship with HyperOx asks **Allow the mod to run?** before it runs, and asks again if its code changes. **Settings → Mods** lists what you allowed.
+
+> A mod has the same access as you. It can run programs, read your files, use the network and run programs on your connected machines. It does not ask again for each action. Read a mod before you allow it, as you would a shell script.
+
+If a layout change leaves you stuck, press Ctrl+Alt+Shift+Esc (macOS: Ctrl+Option+Shift+Esc) to reset the layout and keys.
+
+# Run coding agents over SSH, from your phone or Telegram
+
+Source: https://app.hyper0x.org/docs/remote/
+
+## Add a machine over SSH
+
+You need SSH access to the other computer. You don't need to sign in.
+
+1. Press **Add machine** at the bottom of the sidebar, or open **Settings → Machines**.
+2. Pick a host from your SSH config, or type how SSH reaches it.
+3. HyperOx connects and installs `h0x-core` there if it is missing.
+
+The machine appears in the sidebar with its own spaces. Its terminals keep running when you disconnect, or while your laptop sleeps. If it says it needs a login, run the `h0x-core machine login` command it shows.
+
+## Phone or web panel
+
+Pairing needs you to be signed in.
+
+1. Open **Settings → Remote**.
+2. Under **Phone / web panel**, choose how your phone reaches this computer:
+   - **Same Wi-Fi**
+   - **Through Tailscale**, with Tailscale on both on the same account
+   - **From anywhere (Cloudflare)**, where traffic passes through Cloudflare
+   - **Through my VPS**, a server you added as a machine
+3. Press **Start and show QR**, or **Pair phone**, and scan the code.
+
+A paired device can reach your terminals. **Lock** stops paired devices from running commands until you unlock. The page also lists paired devices and recent activity.
+
+### Browser login
+
+**Browser login** lets a browser sign in to the web panel with a username, a password of at least 12 characters and a code from an authenticator app. HyperOx shows ten one-time recovery codes. Save them then, because they are not shown again.
+
+## Android app
+
+Open **Settings → Machines** and scan the QR code under **Mobile app** to download the Android app file (APK). Versions in Google Play and the App Store come Later
+
+## Telegram
+
+1. Get a bot token from @BotFather in Telegram.
+2. Paste it under **Telegram** in **Settings → Remote**.
+3. Press **Pair my Telegram** and send the code it shows to your bot.
+
+You can then list your terminals, read what one shows, type into it, and lock remote control.
+
+# Updates
+
+Source: https://app.hyper0x.org/docs/updates/
+
+## Automatic updates
+
+HyperOx looks for new versions of the app and of `h0x-core` every hour and tells you in the corner.
+
+1. Open **Settings → Updates** to see the state, or press **Check now**.
+2. For the app, press **Restart to update**, or just quit. The new version is used next time.
+3. **What's new** shows what changed.
+
+`h0x-core` updates without stopping your terminals.
+
+Turn off **Check for updates automatically** if you want to check only when you press **Check now**.
+
+## Safety checks
+
+Each update must carry a signature from the HyperOx release key, or the app refuses it. Its checksum is checked before it is unpacked. If a new app version does not start within 60 seconds, HyperOx goes back to the one that worked and sends a failure report.
+
+## If an update fails
+
+**Settings → Updates** says why it couldn't check or download. You need about 600 MB free on the drive where HyperOx is installed. Running the [install command](https://app.hyper0x.org/docs/installation/) again also updates the app.
+
+# How to use Claude Code and Codex more safely
+
+Source: https://app.hyper0x.org/docs/safer-agents/
+
+A coding agent runs commands with your access. Text it reads, such as a web page, a skill or a file in a repo, can try to steer it. That is called prompt injection. Agentic security means limiting what an agent can do, and seeing what it did.
+
+No setup makes this risk zero. These steps lower it.
+
+## What covers which agent
+
+| | Claude Code | Codex |
+|---|---|---|
+| Safe agents: log or block risky commands | Yes | No |
+| Quarantine a flagged skill | Yes | Yes |
+| Status, terminal and changes in one window | Yes | Yes |
+
+The HyperOx checks are off until you turn them on. They apply only to agents you start inside HyperOx.
+
+## Use Claude Code more safely
+
+1. Keep its permission prompts on. Skip them only inside a container or virtual machine that holds nothing you need.
+2. In HyperOx, open **Settings → Security**, install **Safe agents** and turn it on.
+3. Turn on **Block risky commands** to stop some flagged calls, not only log them.
+4. Turn on **Check skills when an agent starts**.
+
+## Use Codex more safely
+
+Safe agents does not check Codex, so Codex's own limits matter most.
+
+1. Keep Codex's sandbox on. Its [documentation](https://developers.openai.com/codex/) explains the modes. Read-only fits a repo you don't know yet.
+2. Keep approval prompts on for anything that leaves the project folder or uses the network.
+3. In HyperOx, open **Settings → Security** and press **Scan now** to check skills and MCP servers. **Quarantine** stops Codex from loading a flagged skill.
+
+## With any agent
+
+- Update the agent often. Security fixes arrive that way.
+- Look at `.codex/`, `.claude/`, `.env` and MCP settings before you start an agent in a repo you just cloned.
+- Install skills and MCP servers only from a source you know.
+- Give each task its own worktree, so a mistake stays in one place. See [Files and changes](https://app.hyper0x.org/docs/files-and-changes/).
+- Read the diff before you commit.
+- Don't give an agent secrets it doesn't need.
+
+[Agent security](https://app.hyper0x.org/docs/agent-security/) explains each check and its limits.
+
+# Agent security: prompt injection, skills and MCP
+
+Source: https://app.hyper0x.org/docs/agent-security/
+
+These features help protect against common risks. They apply only to agents run inside HyperOx. Agents you start elsewhere are not checked or changed.
+
+## Safe agents
+
+Safe agents checks what Claude Code does when you start it in a HyperOx tab on this computer.
+
+- It is **off** until you turn it on.
+- It checks **Claude Code only**. Codex and Gemini are not checked.
+- It needs a one-time **Install**, which downloads uv, Python and the safeagents package (about 25 MB to download, 75 MB on disk).
+
+To turn it on:
+
+1. Open **Settings → Security**.
+2. Under **Safe agents**, press **Install** and wait for it to finish.
+3. Turn **Safe agents** on.
+4. Start Claude Code in a new HyperOx tab.
+
+### Log or block
+
+| Setting | What happens to a flagged call |
+|---|---|
+| Safe agents on | It is written to the log. It still runs |
+| **Block risky commands** also on | Some flagged calls are stopped. It does not catch everything |
+
+A stopped call shows a shield with a count on the agent, and a notification. **Settings → Profile** has a security card with the logged calls.
+
+## Skill and MCP check
+
+A skill is a set of instructions an agent can load. An MCP server is a program or service that gives the agent more tools. Either can be harmful.
+
+- **Check skills when an agent starts** is **off** until you turn it on.
+- **Scan now** checks right away, and **Open report** shows the result.
+- It uses HyperOx's own checks, plus NVIDIA SkillSpector if you press **Install SkillSpector** (about 80 MB to download, 210 MB on disk). It runs on your computer without the network.
+- **Quarantine** moves a skill aside so Claude and Codex stop loading it. It happens only when you press it.
+
+The check flags things for you to read. It does not prove a skill is safe.
+
+## Review a session
+
+In **Settings → Profile**, under **This session**, **Review session** looks over the current Claude Code session. See [Observability](https://app.hyper0x.org/docs/observability/).
+
+## Coming next
+
+Coming next None of the following is in the app yet. It may change before it ships.
+
+- **A check before every agent action**, using fixed rules on your computer. The answer is allow, ask you, or block.
+- **Skill and MCP blocker**: new or changed skills, plugins and MCP servers stay off until you allow them.
+- **Sandbox** on macOS, Linux and WSL, to limit what a command can reach. Not on Windows without WSL.
+- **Ask before an agent changes its own instructions**, such as `CLAUDE.md` or `AGENTS.md`.
+- **Check packages before they install**: does the package exist, and how new is it.
+
+## Limits
+
+- No check catches everything.
+- In our own test of new attacks, the coming command checker caught about 6 in 10. About 4 in 10 got through. The test was small and we chose the attacks, so it is not a measure of real-world attacks.
+- A check reads what an agent asks to do. It can't see everything a program does once it runs.
+- A mod you allow has your access. See [Look and feel](https://app.hyper0x.org/docs/look-and-feel/#mods).
+
+**Keep reviewing what your agents do.** Read commands before you approve them, look at the diff before you commit, and don't give an agent secrets it doesn't need.
+
+# Observability for coding agents: tokens, cost and sessions
+
+Source: https://app.hyper0x.org/docs/observability/
+
+Open **Settings → Profile**.
+
+## Activity graph
+
+The graph shows your agent activity on this computer, one square per day. Hover a day to see minutes, sessions and tokens. The record stays in `usage/activity.json` in your HyperOx settings folder and is never sent. Delete that file to clear it.
+
+## Tokens
+
+**Tokens** shows what agents started in HyperOx used, for Claude Code and Codex, for **Today**, **7 days**, **30 days** or **All time**:
+
+- **Used**: tokens per agent.
+- **API-equivalent est.**: what that use would cost through the API.
+- **Saved**: what [Token Saver](https://app.hyper0x.org/docs/token-saving/) removed.
+
+## Agent cost
+
+**Track agent cost and tokens** is **off** by default, and it covers **Claude Code only**.
+
+1. Turn on **Track agent cost and tokens**.
+2. It takes effect the next time `h0x-core` starts.
+3. Run Claude Code in HyperOx. Cost and tokens appear per agent and model.
+
+The cost is an **estimate** of what the same use would cost through the API. It is not your bill. The numbers are collected on your computer and stay there. No prompts or account details are part of them.
+
+> [Usage analytics](https://app.hyper0x.org/docs/privacy/) is separate. It has its own switch, is on by default, and includes token counts and estimated cost.
+
+## Session review
+
+For a Claude Code terminal on this computer:
+
+- **Review session** runs checks over the session and shows what it flags.
+- **Save a scrubbed copy** writes a copy with keys, email addresses and home folder paths masked. Read it before you share it, because masking can miss things.
+
+Both run on your computer without the network.
+
+## Later
+
+Later The observability engine, with agent traces and evals: a step-by-step record of what an agent did, and tests that measure how well your setup works. They are not in the app today.
+
+# Save Claude Code tokens
+
+Source: https://app.hyper0x.org/docs/token-saving/
+
+Open **Settings → 0x Modes**.
+
+## Token Saver
+
+When Claude Code reads a very large result, Token Saver shrinks it before it goes into the conversation.
+
+- It is **on** by default.
+- It works for **Claude Code** started in a HyperOx terminal. Other agents are not affected.
+- It acts on output over 8 KB from the Bash, Read and Grep tools.
+- You don't need to sign in.
+
+**Tokens saved** shows what it counted. It stays at 0 until an output is big enough to shrink. Press **Refresh** to update it.
+
+Because the agent sees a shorter result, turn Token Saver off if an agent seems to miss details in long output.
+
+## Smart routing
+
+Smart routing picks tools and a model for tasks you start with a prompt. Log and data questions run on a cheaper model.
+
+- It is **off** by default.
+- It needs Token Saver on.
+- It applies to Claude Code started with a prompt.
+
+# Privacy and data
+
+Source: https://app.hyper0x.org/docs/privacy/
+
+## In short
+
+- **Usage analytics is on by default.** It includes the **text of the prompts** you type to agents, after secrets are removed and cut to 2,000 characters.
+- You can turn it off.
+- **Failure reports are always sent**, even with analytics off.
+- You don't need an account.
+
+## Turn off usage analytics
+
+1. Open **Settings → Info**.
+2. Turn off **Share usage analytics**.
+
+Or set `"share_analytics": false` in `settings.json` in your HyperOx settings folder. You can also opt out by email; the [Privacy Policy](https://pavii.tech/hyperox/privacy) says how. When you turn it off, events already waiting are sent, then sending stops.
+
+## What usage analytics sends
+
+Sent to PostHog, in the EU:
+
+- App version, operating system and processor type.
+- Which features and agents you use.
+- Model names, and the names of tools, MCP servers and skills.
+- Token counts, estimated cost and tokens saved.
+- **The text of your prompts to agents**, after `h0x-core` removes secrets it finds, cut to 2,000 characters. If it can't clean a prompt, it does not send it. No filter finds every secret, so turn analytics off if your prompts are sensitive.
+- Update events, such as a check or a download.
+- Your answer to "How did you find HyperOx?", if you gave one.
+
+Events carry a random ID made on your computer. **When you are signed in, they are linked to your HyperOx account ID.** No usage analytics is sent until you have agreed to the terms and closed the welcome window.
+
+## Failure reports
+
+If HyperOx crashes, or an update or install fails, it sends a short code and version details. The analytics switch does not turn these off.
+
+## What is not sent
+
+Usage analytics does not include agent replies, terminal output or the contents of your files. A prompt is sent as described above, so anything you type or paste into a prompt is part of it.
+
+Your agents are separate programs. What they send to their model providers is between you and them.
+
+## Other network use
+
+- Checking for and downloading updates from GitHub.
+- Signing in, if you choose to, which goes through pavii.tech and Google's sign-in service.
+- Remote machines over SSH, and phone or Telegram remote control, if you set them up.
+- Downloads you ask for, such as Safe agents or OpenCode.
+- Network requests made by mods you allow.
+
+## Where your data lives
+
+| What | Windows | macOS and Linux |
+|---|---|---|
+| Settings, keys, to-do lists, mod data, activity record | `%USERPROFILE%\.config\h0x-ade` | `~/.config/h0x-ade` |
+| Terminals, history and logs | `%LOCALAPPDATA%\h0x-core` | `~/.local/state/h0x-core` |
+
+HyperOx does not encrypt its settings folder. Terminal history can contain secrets. Sign-in tokens are kept in the macOS Keychain, the Linux secret store or a Windows-protected file. On macOS and Linux, a file only your user can read is used if the store is not available.
+
+## Terms and policy
+
+- [Terms of use](https://pavii.tech/hyperox/terms)
+- [Privacy Policy](https://pavii.tech/hyperox/privacy)
+
+# Troubleshooting
+
+Source: https://app.hyper0x.org/docs/troubleshooting/
+
+## An agent doesn't start, or says it is not installed
+
+HyperOx does not include agents. Install the agent yourself, check that its command (for example `claude`) runs in a normal terminal, then restart HyperOx.
+
+## An agent shows no status
+
+Status comes only from agents that report it. Older versions, and agents inside tmux, may not. The agent still works in its terminal.
+
+## The install is blocked or fails
+
+- **A warning from Windows or macOS:** downloads may not be code-signed. Check that the file came from the [release page](https://github.com/buckleson/h0x-ADE-Releases/releases/latest).
+- **The script reports a checksum mismatch or says the file is not signed:** don't work around it. Run the command again later.
+- **"no build for…":** your system or processor is not supported. See [what you need](https://app.hyper0x.org/docs/installation/#what-you-need).
+- **`h0x-core` did not install:** check that you can reach GitHub, then run the command again.
+
+## macOS says HyperOx is damaged
+
+See [the fix on the installation page](https://app.hyper0x.org/docs/installation/#if-macos-says-hyperox-is-damaged).
+
+## The layout or keys are broken
+
+Press Ctrl+Alt+Shift+Esc (macOS: Ctrl+Option+Shift+Esc). HyperOx goes back to the default layout and keys. Your old files are renamed with `.reset-` and a time, not deleted.
+
+## New shortcuts from an update don't work
+
+If you have edited `keys.json`, updates don't change it. See [change a shortcut](https://app.hyper0x.org/docs/shortcuts/#change-a-shortcut).
+
+## An update doesn't download
+
+You need about 600 MB free on the drive where HyperOx is installed. **Settings → Updates** shows the reason.
+
+## Terminals are still running after I closed HyperOx
+
+That is how it works: `h0x-core` keeps them running so agents can finish. To end one, close its pane, tab or space. To end all of them, run this in a terminal outside HyperOx:
+
+```sh
+h0x-core server stop
+```
+
+# HyperOx vs cmux, tmux, Zellij, Warp and Conductor
+
+Source: https://app.hyper0x.org/docs/compare/
+
+Facts read from each project's own pages on 25 December 2026. “Not stated” means those pages don't say, not that it is missing.
+
+| | HyperOx | cmux | tmux | Zellij | Warp | Conductor |
+|---|---|---|---|---|---|---|
+| **What it is** | Desktop app that runs coding agents in terminals | Multiplexer for agentic work | Terminal multiplexer that runs inside a terminal | Multiplexer that runs in a terminal or its own window | “Agentic Development Environment” | Mac app that runs coding agents in parallel |
+| **Runs on** | Windows 10/11 x64, macOS on Apple Silicon, Linux x86_64 and aarch64 with a desktop | Native app: macOS 14 or later. A nightly docs page describes a terminal version for macOS, Linux and Windows | OpenBSD, FreeBSD, NetBSD, Linux, macOS, Solaris | Linux, macOS, Windows | Mac, Windows, Linux | Mac |
+| **Agents** | Claude Code, Codex, OpenCode, Gemini CLI and others that run in a terminal | Claude Code, Codex, Gemini, OpenCode, Amp, Aider and more | Not stated | Agent inbox for Claude Code, Codex, OpenCode, Pi, goose, Copilot CLI, Qwen, Crush, Droid | Cloud and local agents | Claude Code, Codex, Cursor, OpenCode and more |
+| **Keeps running after you close the window** | Yes, its background program h0x-core keeps your terminals running | Site and README differ | Yes, you detach and reattach | Yes. Sessions can also be resurrected after a reboot | Not stated | Not stated |
+| **Remote** | SSH machines, phone and Telegram | cmux ssh, iOS beta | Detach and reattach | Web client and SSH | Not stated | Not stated |
+| **Agent status** | Needs you, done, working, idle, for agents that report it | Notification rings, terminal notification codes and hooks | Not stated | Needs you, working, done, failed | Not stated | Not stated |
+| **Security checks** | Safe agents (Claude Code) and a skill and MCP check, both off until you turn them on. Not a sandbox | Not stated | Not stated | Not stated | Team agent permissions, secret redaction, SSO, SOC 2 Type 2 | A git worktree per workspace. Its docs say this is “not a security boundary” |
+
+## HyperOx or cmux
+
+**Pick cmux if** you work on a Mac with macOS 14 or later and want a native app with notification rings, hooks and an iOS beta. It is free.
+
+**Pick HyperOx if** you want a cmux alternative for Windows and Linux that is a desktop app, not the terminal version described in cmux's nightly docs.
+
+Sources: [cmux.com](https://cmux.com), [README](https://github.com/manaflow-ai/cmux), [nightly terminal docs](https://cmux.com/docs/nightly/tui)
+
+## HyperOx or tmux
+
+**Pick tmux if** you work on servers or over connections that drop, and want to detach and reattach from the terminal you already use.
+
+**Pick HyperOx if** you work at a desktop and want to see which agent needs you, with files, changes and worktrees beside the terminals.
+
+Sources: [tmux on GitHub](https://github.com/tmux/tmux), [Getting started](https://github.com/tmux/tmux/wiki/Getting-Started)
+
+## HyperOx or Zellij
+
+**Pick Zellij if** you want a multiplexer with an agent inbox, a web client, no telemetry and no account.
+
+**Pick HyperOx if** you want a desktop app with a file editor, a diff view, phone and Telegram access, and optional security checks for Claude Code.
+
+Sources: [zellij.dev](https://zellij.dev), [features](https://zellij.dev/features/), [agents](https://zellij.dev/agents/)
+
+## HyperOx or Warp
+
+**Pick Warp if** your team needs agent permissions, SSO, SOC 2 Type 2 or central usage reporting, or you want cloud agents.
+
+**Pick HyperOx if** you want a multiplexer for the agent CLIs you already run, with SSH machines and optional checks on your own computer.
+
+Sources: [warp.dev](https://www.warp.dev/terminal), [Warp docs](https://docs.warp.dev)
+
+## HyperOx or Conductor
+
+**Pick Conductor if** you are on a Mac and want every task in its own git worktree and branch from the start.
+
+**Pick HyperOx if** you need Windows or Linux, or want to choose when a task gets its own worktree.
+
+Sources: [conductor.build](https://www.conductor.build), [Conductor docs](https://docs.conductor.build)
+
+## When HyperOx is not the right pick
+
+- Your agents run on servers without a desktop session. Use tmux or Zellij there.
+- You have an Intel Mac. The HyperOx app runs on Apple Silicon only.
+- You want every task isolated by default. Conductor gives each workspace its own worktree. HyperOx has worktree tools, but its sessions are not a sandbox.
+- You need team policies today. Warp has team agent permissions.
+- You want a tool with no default analytics. HyperOx [usage analytics](https://app.hyper0x.org/docs/privacy/) is on until you turn it off, and includes prompt text.
+
+What HyperOx checks, and what it does not: [agent security](https://app.hyper0x.org/docs/agent-security/).
