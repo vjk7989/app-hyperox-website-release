@@ -236,6 +236,41 @@ Right-click a terminal:
 
 To open HyperOx when you log in, turn on **Start HyperOx at login** in **Settings → Look**.
 
+# Voice typing
+
+Source: https://app.hyper0x.org/docs/voice-typing/
+
+Voice typing turns your speech into text on your computer. The audio is not sent to us. It is off until you turn it on, and needs HyperOx 0.1.51 or later.
+
+What you say becomes text in your terminal, as if you had typed it. If you send it to an agent, it is a prompt like any other: it goes to that agent, and prompts are part of usage analytics while that is on. See [Privacy and data](https://app.hyper0x.org/docs/privacy/).
+
+## Turn it on
+
+1. Open **Settings → 0x Modes** and turn on **Voice typing**.
+2. Choose a speech model and press **Download**. Nothing is downloaded before that. The models are 50 to 740 MB and come from Hugging Face. Moonshine Small (199 MB, English) is the recommended one. For other languages, choose Whisper Base or Parakeet.
+
+On Linux it needs the `libasound2` package.
+
+## Talk
+
+Press Ctrl+Shift+M (macOS: Cmd+Shift+M) to start. Your words show on a small bar, and each phrase is typed when you pause.
+
+- Enter stops and sends.
+- Esc drops what is not typed yet.
+- If you type in that terminal yourself, the rest waits until you stop.
+
+Drag the bar anywhere in the window. Double-click it to put it back.
+
+## Three shortcut modes
+
+Choose one in **Settings → Voice**, where you can also change the shortcut.
+
+| Mode | How it works |
+|---|---|
+| Toggle (default) | Press to start, press again to stop. |
+| Hold to talk | Talk while you hold the keys, let go to stop. |
+| Automatic | Hold and let go, or tap to start and tap to stop. |
+
 # Files and changes
 
 Source: https://app.hyper0x.org/docs/files-and-changes/
@@ -283,106 +318,112 @@ Turn the panel off in **Settings → Look → To-do list**. Your files stay.
 
 Source: https://app.hyper0x.org/docs/shortcuts/
 
-Windows and Linux use the same keys. Plain Ctrl+letter goes to the program in your terminal, except Ctrl+V for pasting an image.
+Windows and Linux use the same keys. Plain Ctrl+letter goes to the program in your terminal, except Ctrl+V for pasting. On macOS the keys use Cmd. Plain Ctrl+letter goes to the program in your terminal, except Ctrl+V for pasting an image.
 
 ## App
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| Command palette | Ctrl+Shift+P | Cmd+Shift+P |
-| Go to a tab, space or agent | Ctrl+Shift+K | Cmd+P |
-| Shortcut help | Ctrl+Shift+/ | Cmd+/ or Cmd+Shift+/ |
-| Settings | Ctrl+, | Cmd+, |
-| Quit | Ctrl+Shift+Q | Cmd+Q |
-| Hide HyperOx | None | Cmd+H |
-| Hide other apps | None | Cmd+Option+H |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| Command palette | Ctrl+Shift+P | Ctrl+Shift+P | Cmd+Shift+P |
+| Go to a tab, space or agent | Ctrl+Shift+K | Ctrl+Shift+K | Cmd+P |
+| Shortcut help | Ctrl+Shift+/ | Ctrl+Shift+/ | Cmd+/ or Cmd+Shift+/ |
+| Settings | Ctrl+, | Ctrl+, | Cmd+, |
+| Voice typing: start and stop | Ctrl+Shift+M | Ctrl+Shift+M | Cmd+Shift+M |
+| Reset the layout and keys | Ctrl+Alt+Shift+Esc | Ctrl+Alt+Shift+Esc | Ctrl+Option+Shift+Esc |
+| Quit | Ctrl+Shift+Q | Ctrl+Shift+Q | Cmd+Q |
+| Hide HyperOx | None | None | Cmd+H |
+| Hide other apps | None | None | Cmd+Option+H |
 
 ## Spaces
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| New space | Ctrl+Shift+N | Cmd+N |
-| Rename space | Shift+F2 | Shift+F2 |
-| Go to space 1 to 9 | Alt+1 to 9 | Ctrl+1 to 9 |
-| Next space | Ctrl+Shift+PageDown | Cmd+Option+] |
-| Previous space | Ctrl+Shift+PageUp | Cmd+Option+[ |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| New space | Ctrl+Shift+N | Ctrl+Shift+N | Cmd+N |
+| Rename space | Shift+F2 | Shift+F2 | Shift+F2 |
+| Go to space 1 to 9 | Alt+1 to 9 | Alt+1 to 9 | Ctrl+1 to 9 |
+| Next space | Ctrl+Shift+PageDown | Ctrl+Shift+PageDown | Cmd+Option+] |
+| Previous space | Ctrl+Shift+PageUp | Ctrl+Shift+PageUp | Cmd+Option+[ |
 
 ## Tabs
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| New tab | Ctrl+Shift+T | Cmd+T |
-| Close tab | Ctrl+Shift+W | Cmd+W |
-| Rename tab | F2 | F2 |
-| Go to tab 1 to 9 | Ctrl+1 to 9 | Cmd+1 to 9 |
-| Next tab | Ctrl+Tab or Ctrl+PageDown or Alt+] | Ctrl+Tab or Cmd+Shift+] |
-| Previous tab | Ctrl+Shift+Tab or Ctrl+PageUp or Alt+[ | Ctrl+Shift+Tab or Cmd+Shift+[ |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| New tab | Ctrl+Shift+T | Ctrl+Shift+T | Cmd+T |
+| Close tab | Ctrl+Shift+W | Ctrl+Shift+W | Cmd+W |
+| Rename tab | F2 | F2 | F2 |
+| Go to tab 1 to 9 | Ctrl+1 to 9 | Ctrl+1 to 9 | Cmd+1 to 9 |
+| Next tab | Ctrl+Tab or Ctrl+PageDown or Alt+] | Ctrl+Tab or Ctrl+PageDown or Alt+] | Ctrl+Tab or Cmd+Shift+] |
+| Previous tab | Ctrl+Shift+Tab or Ctrl+PageUp or Alt+[ | Ctrl+Shift+Tab or Ctrl+PageUp or Alt+[ | Ctrl+Shift+Tab or Cmd+Shift+[ |
 
 ## Agents
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| Start the agent in slot 1 to 9, in a new tab | Ctrl+Shift+1 to 9 | Ctrl+Shift+1 to 9 |
-| Next agent | Alt+Down | Cmd+] |
-| Previous agent | Alt+Up | Cmd+[ |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| Start the agent in slot 1 to 9, in a new tab | Ctrl+Shift+1 to 9 | Ctrl+Shift+1 to 9 | Ctrl+Shift+1 to 9 |
+| Next agent | Alt+Down | Alt+Down | Cmd+] |
+| Previous agent | Alt+Up | Alt+Up | Cmd+[ |
 
 ## Panes
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| Split right | Ctrl+Shift+O | Cmd+D |
-| Split down | Ctrl+Shift+E | Cmd+Shift+D |
-| Close pane | Ctrl+Shift+X | Cmd+Shift+W |
-| Zoom pane | Ctrl+Shift+Z | Cmd+Shift+Enter |
-| Focus the pane to the left | Alt+Left or Alt+H | Cmd+Option+Left |
-| Focus the pane to the right | Alt+Right or Alt+L | Cmd+Option+Right |
-| Focus the pane above | Alt+K | Cmd+Option+Up |
-| Focus the pane below | Alt+J | Cmd+Option+Down |
-| Swap with the pane to the left | Alt+Shift+H | Cmd+Option+Shift+Left |
-| Swap with the pane to the right | Alt+Shift+L | Cmd+Option+Shift+Right |
-| Swap with the pane above | Alt+Shift+K | Cmd+Option+Shift+Up |
-| Swap with the pane below | Alt+Shift+J | Cmd+Option+Shift+Down |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| Split right | Ctrl+Shift+O | Ctrl+Shift+O | Cmd+D |
+| Split down | Ctrl+Shift+E | Ctrl+Shift+E | Cmd+Shift+D |
+| Close pane | Ctrl+Shift+X | Ctrl+Shift+X | Cmd+Shift+W |
+| Zoom pane | Ctrl+Shift+Z | Ctrl+Shift+Z | Cmd+Shift+Enter |
+| Focus the pane to the left | Alt+Left or Alt+H | Alt+Left or Alt+H | Cmd+Option+Left |
+| Focus the pane to the right | Alt+Right or Alt+L | Alt+Right or Alt+L | Cmd+Option+Right |
+| Focus the pane above | Alt+K | Alt+K | Cmd+Option+Up |
+| Focus the pane below | Alt+J | Alt+J | Cmd+Option+Down |
+| Swap with the pane to the left | Alt+Shift+H | Alt+Shift+H | Cmd+Option+Shift+Left |
+| Swap with the pane to the right | Alt+Shift+L | Alt+Shift+L | Cmd+Option+Shift+Right |
+| Swap with the pane above | Alt+Shift+K | Alt+Shift+K | Cmd+Option+Shift+Up |
+| Swap with the pane below | Alt+Shift+J | Alt+Shift+J | Cmd+Option+Shift+Down |
 
 ## View
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| Show or hide the sidebar | Ctrl+Shift+B | Cmd+B |
-| Switch layout | Ctrl+Shift+L | Cmd+Shift+L |
-| To-do panel | Ctrl+Shift+J | Cmd+Shift+J |
-| Zoom in | Ctrl+= or Ctrl++ | Cmd+= or Cmd++ |
-| Zoom out | Ctrl+- | Cmd+- |
-| Reset zoom | Ctrl+0 | Cmd+0 |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| Show or hide the sidebar | Ctrl+Shift+B | Ctrl+Shift+B | Cmd+B |
+| Switch layout | Ctrl+Shift+L | Ctrl+Shift+L | Cmd+Shift+L |
+| To-do panel | Ctrl+Shift+J | Ctrl+Shift+J | Cmd+Shift+J |
+| Zoom in | Ctrl+= or Ctrl++ | Ctrl+= or Ctrl++ | Cmd+= or Cmd++ |
+| Zoom out | Ctrl+- | Ctrl+- | Cmd+- |
+| Reset zoom | Ctrl+0 | Ctrl+0 | Cmd+0 |
 
 ## In a terminal
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| Find | Ctrl+Shift+F | Cmd+F |
-| Copy | Ctrl+Shift+C or Ctrl+Insert | Cmd+C |
-| Paste | Ctrl+Shift+V or Shift+Insert | Cmd+V |
-| Paste a clipboard image as a saved file path | Ctrl+V | Ctrl+V |
-| Delete the word before the cursor | Ctrl+Backspace | Option+Backspace |
-| Move one word left | Ctrl+Left | Option+Left |
-| Move one word right | Ctrl+Right | Option+Right |
-| Go to the start of the line | None | Cmd+Left |
-| Go to the end of the line | None | Cmd+Right |
-| Delete to the start of the line | None | Cmd+Backspace |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| Find | Ctrl+Shift+F | Ctrl+Shift+F | Cmd+F |
+| Copy | Ctrl+Shift+C or Ctrl+Insert | Ctrl+Shift+C or Ctrl+Insert | Cmd+C |
+| Paste | Ctrl+Shift+V or Shift+Insert | Ctrl+Shift+V or Shift+Insert | Cmd+V |
+| Paste text, or an image as a saved file path | Ctrl+V | None | None |
+| Paste an image (on another machine it arrives as a saved file path) | None | Ctrl+V | Ctrl+V |
+| Delete the word before the cursor | Ctrl+Backspace | Ctrl+Backspace | Option+Backspace |
+| Move one word left | Ctrl+Left | Ctrl+Left | Option+Left |
+| Move one word right | Ctrl+Right | Ctrl+Right | Option+Right |
+| Go to the start of the line | None | None | Cmd+Left |
+| Go to the end of the line | None | None | Cmd+Right |
+| Delete to the start of the line | None | None | Cmd+Backspace |
 
 ## Inside panels and dialogs
 
-| Action | Windows and Linux | macOS |
-|---|---|---|
-| Close Settings or a dialog | Esc | Esc |
-| Save the file in the editor | Ctrl+S | Cmd+S |
-| Open a file, or peek at a terminal address, in terminal text | Ctrl+click | Cmd+click |
-| Close the selected tab in **Go to…** | Ctrl+D | Ctrl+D |
-| Merge, in the worktree list | Ctrl+M | Ctrl+M |
-| To-do: tick a task, edit it | Space, Enter | Space, Enter |
-| To-do: new task | N or Ctrl+Enter | N or Ctrl+Enter |
-| To-do: new step, switch list | Shift+Enter, Ctrl+L | Shift+Enter, Ctrl+L |
+| Action | Windows | Linux | macOS |
+|---|---|---|---|
+| Close Settings or a dialog | Esc | Esc | Esc |
+| Save the file in the editor | Ctrl+S | Ctrl+S | Cmd+S |
+| Open a file, or peek at a terminal address, in terminal text | Ctrl+click | Ctrl+click | Cmd+click |
+| Close the selected tab in Go to… | Ctrl+D | Ctrl+D | Ctrl+D |
+| Merge, in the worktree list | Ctrl+M | Ctrl+M | Ctrl+M |
+| To-do: tick a task, edit it | Space, Enter | Space, Enter | Space, Enter |
+| To-do: new task | N or Ctrl+Enter | N or Ctrl+Enter | N or Cmd+Enter or Ctrl+Enter |
+| To-do: new step, switch list | Shift+Enter, Ctrl+L | Shift+Enter, Ctrl+L | Shift+Enter, Cmd+L or Ctrl+L |
+| To-do: indent, outdent | Tab, Shift+Tab | Tab, Shift+Tab | Tab, Shift+Tab |
+| To-do: delete | Delete or Backspace | Delete or Backspace | Delete or Backspace |
 
-While the To-do panel has focus, Alt+Up and Alt+Down reorder tasks and do not switch agents.
+Windows and Linux: While the To-do panel has focus, Alt+Up and Alt+Down reorder tasks and do not switch agents.
+macOS: While the To-do panel has focus, Option+Up and Option+Down reorder tasks.
 
 ## Change a shortcut
 
@@ -731,11 +772,16 @@ Events carry a random ID made on your computer. **When you are signed in, they a
 
 ## Failure reports
 
-If HyperOx crashes, or an update or install fails, it sends a short code and version details. The analytics switch does not turn these off.
+If HyperOx crashes, or an install or update started in the app fails, it sends a report to the same service. The analytics switch does not turn these off. A report has:
+
+- What failed, and the error message, cut to 500 characters. File paths in it are removed or shortened.
+- After a crash, also the place in the program where it happened.
+- The app version, how long the app had been running, and system details: operating system, processor, memory, language and time zone, where the system gives them.
+- A random ID made on your computer. A report of a failed install or update carries your HyperOx account ID instead when you are signed in.
 
 ## What is not sent
 
-Usage analytics does not include agent replies, terminal output or the contents of your files. A prompt is sent as described above, so anything you type or paste into a prompt is part of it.
+Usage analytics does not include agent replies, terminal output or the contents of your files. A prompt is sent as described above, so anything you type, paste or dictate into a prompt is part of it.
 
 Your agents are separate programs. What they send to their model providers is between you and them.
 
@@ -744,7 +790,7 @@ Your agents are separate programs. What they send to their model providers is be
 - Checking for and downloading updates from GitHub.
 - Signing in, if you choose to, which goes through pavii.tech and Google's sign-in service.
 - Remote machines over SSH, and phone or Telegram remote control, if you set them up.
-- Downloads you ask for, such as Safe agents or OpenCode.
+- Downloads you ask for, such as Safe agents, OpenCode, or a speech model for voice typing from Hugging Face.
 - Network requests made by mods you allow.
 
 ## Where your data lives

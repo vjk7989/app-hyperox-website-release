@@ -1,0 +1,1 @@
+function e(e=``,t=``){let n=`${e} ${t}`;return/Android|iPhone|iPad|iPod|CrOS/i.test(n)?null:/Win/.test(n)?`windows`:/Mac/.test(n)?`macos`:/Linux/.test(n)?`linux`:null}export{e as t};

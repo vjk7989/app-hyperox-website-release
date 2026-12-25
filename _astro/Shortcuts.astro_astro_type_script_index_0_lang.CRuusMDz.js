@@ -1,0 +1,1 @@
+import{t}from"./commandbox.DpDmdr68.js";var e=t(navigator.userAgent,navigator.platform);e&&(document.querySelector(`.keys input[value="${e}"]`).checked=!0);

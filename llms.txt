@@ -18,8 +18,9 @@
 
 - [Spaces, tabs and panes](https://app.hyper0x.org/docs/spaces-tabs-panes/): Use HyperOx as a terminal multiplexer for coding agents. Open, split and save your terminals.
 - [Running agents](https://app.hyper0x.org/docs/running-agents/): Start coding agents, see which one needs you, and pick up old sessions.
+- [Voice typing](https://app.hyper0x.org/docs/voice-typing/): Talk instead of typing, and have your words typed into the terminal you started in.
 - [Files and changes](https://app.hyper0x.org/docs/files-and-changes/): Read and edit files, review diffs, commit, use worktrees and keep a to-do list.
-- [Keyboard shortcuts](https://app.hyper0x.org/docs/shortcuts/): Look up every default key for Windows, Linux and macOS, and change the ones you want.
+- [Keyboard shortcuts](https://app.hyper0x.org/docs/shortcuts/): Look up the default keys for Windows, Linux and macOS, and change the ones you want.
 - [Look and feel](https://app.hyper0x.org/docs/look-and-feel/): Pick a theme, a layout, fonts and size, and add panels of your own with mods.
 - [Remote machines and phone](https://app.hyper0x.org/docs/remote/): Run agents on your other computers over SSH, and check on them from your phone or Telegram.
 - [Updates](https://app.hyper0x.org/docs/updates/): Update HyperOx, and see what happens if an update fails.
