@@ -42,7 +42,20 @@
 - [Troubleshooting](https://app.hyper0x.org/docs/troubleshooting/): Fix the Hyper-0x problems people are most likely to meet, from agents that do not start to failed updates.
 - [Compare Hyper-0x](https://app.hyper0x.org/docs/compare/): Choose a terminal multiplexer for AI coding agents by where you work and what you need to see. Each of these suits someone.
 
+## Guides
+
+- [All guides](https://app.hyper0x.org/guides/): questions about running coding agents.
+- [How do I run multiple Claude Code sessions at once?](https://app.hyper0x.org/guides/multiple-claude-code-sessions/): Run Claude Code sessions side by side: a terminal for each, a git worktree for each task, two accounts if you need them, and one review at a time.
+- [Can I run Claude Code in multiple terminals? Which multiplexer fits AI agents?](https://app.hyper0x.org/guides/terminal-multiplexer-for-ai-agents/): Run Claude Code in several terminals, keep it running with tmux, and choose between tmux, Zellij, cmux and Hyper-0x by where your agents run.
+- [Is Claude Code safe to use at work?](https://app.hyper0x.org/guides/is-claude-code-safe-for-work/): What Claude Code sends to the model, what it can do on your computer, and the settings to check before you use it on company code.
+- [What does "dangerously skip permissions" do, and what is safer?](https://app.hyper0x.org/guides/dangerously-skip-permissions/): The flag lets Claude Code edit files and run commands without asking. See what still stops it, safer modes, and how to use it in a container.
+- [Is MCP safe? How do I check an MCP server or skill?](https://app.hyper0x.org/guides/is-mcp-safe/): MCP is as safe as the servers you add. Check the publisher, pin the version, read what runs and limit access, for MCP servers and skills.
+- [Which recent security holes hit AI coding agents?](https://app.hyper0x.org/guides/ai-coding-agent-security-vulnerabilities/): CVEs and one incident from the last 12 months in Claude Code, Gemini CLI, Cursor, Copilot CLI, OpenCode and Cline, with fixed versions and sources.
+- [What are the OWASP top 10 risks for a coding agent?](https://app.hyper0x.org/guides/owasp-top-10-coding-agents/): The OWASP LLM Top 10 2026 and the Top 10 for Agentic Applications 2026, each risk explained for an agent that writes code and runs commands.
+- [What is excessive agency in a coding agent, and how do you limit it?](https://app.hyper0x.org/guides/excessive-agency/): OWASP names three causes: too many tools, too many rights, too much freedom. See each in Claude Code and Codex, and the settings that limit it.
+- [How do you protect a coding agent? A checklist](https://app.hyper0x.org/guides/protect-coding-agent/): A checklist for Claude Code, Codex and other coding agents: update, isolate, limit, check what you install and review. No extra app needed.
+
 ## Optional
 
-- [All docs in one file](https://app.hyper0x.org/llms-full.txt): every guide as Markdown.
+- [All docs in one file](https://app.hyper0x.org/llms-full.txt): every docs page as Markdown.
 - [Comparison](https://app.hyper0x.org/docs/compare/): Hyper-0x next to cmux, tmux, Zellij, Warp and Conductor.

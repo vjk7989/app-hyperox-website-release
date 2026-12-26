@@ -71,6 +71,14 @@ Only if macOS shows that message, run this in Terminal. It removes the download 
 xattr -dr com.apple.quarantine ~/Applications/HyperOx.app && codesign --force --deep --sign - ~/Applications/HyperOx.app
 ```
 
+## Check a download
+
+Every release file has a [minisign](https://jedisct1.github.io/minisign/) signature beside it, named after the file with `.minisig` at the end. To check one yourself, install minisign, get the file and its `.minisig` from the [latest release](https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest) into one folder, and run this there with your file's name:
+
+```sh
+minisign -Vm HyperOx-Setup-x64.exe -P RWTEdqtOBn6VKQ/x9x3qWk/gIWUb/I1OlZXsTlHyrkp9Yq30qBki+tdt
+```
+
 ## Update
 
 Hyper-0x looks for updates by itself and tells you in the corner. See [Updates](https://app.hyper0x.org/docs/updates/). Running the install command again also updates the app.
@@ -181,6 +189,8 @@ A workspace saves the whole window: its spaces, tabs, splits and each agent's se
 
 You can keep five. A space on a machine that is not connected is skipped when you restore.
 
+Guide: [terminal multiplexers for AI coding agents](https://app.hyper0x.org/guides/terminal-multiplexer-for-ai-agents/).
+
 # Run several coding agents in parallel
 
 Source: https://app.hyper0x.org/docs/running-agents/
@@ -237,6 +247,8 @@ Right-click a terminal:
 - **Auto-resume** is on for each terminal unless you turn it off.
 
 To open Hyper-0x when you log in, turn on **Start HyperOx at login** in **Settings → Look**.
+
+Guide: [how do I run multiple Claude Code sessions at once?](https://app.hyper0x.org/guides/multiple-claude-code-sessions/)
 
 # Voice typing
 
@@ -606,6 +618,10 @@ Safe agents does not check Codex, so Codex's own limits matter most.
 
 [Agent security](https://app.hyper0x.org/docs/agent-security/) explains each check and its limits.
 
+A checklist that works without our app: [how to protect a coding agent](https://app.hyper0x.org/guides/protect-coding-agent/).
+
+Guides: [Claude Code at work](https://app.hyper0x.org/guides/is-claude-code-safe-for-work/), [what skipping permissions does](https://app.hyper0x.org/guides/dangerously-skip-permissions/) and [how to check an MCP server or skill](https://app.hyper0x.org/guides/is-mcp-safe/).
+
 # Agent security: prompt injection, skills and MCP
 
 Source: https://app.hyper0x.org/docs/agent-security/
@@ -795,6 +811,10 @@ Your agents are separate programs. What they send to their model providers is be
 - Downloads you ask for, such as Safe agents, OpenCode, or a speech model for voice typing from Hugging Face.
 - Network requests made by mods you allow.
 
+## This website
+
+The part above is about the app. This website, app.hyper0x.org, counts visits with PostHog, which processes the data in the EU. It records page visits, page leaves and clicks on the main buttons (Book a call, contact, download). With each we send the website name and page path, the time, your device type, operating system and browser with their versions, the text your browser uses to identify itself, your time zone and the country it points to, and technical details needed to receive them (such as a random number for each event). Page visits and leaves also carry the site that sent you (its domain only), campaign tags in the address (source, medium and campaign), your screen size and your window size. A click says which button it was and where on the page it is, and for a download also for which system. Anything that looks like an e-mail address in a page path or campaign tag is removed before sending. This counting uses no cookies and keeps nothing stored in your browser. PostHog turns your internet address into a code that changes every day, and does not store the address. If your browser sends Do Not Track or Global Privacy Control, the counting is switched off.
+
 ## Where your data lives
 
 | What | Windows | macOS and Linux |
@@ -808,6 +828,8 @@ Hyper-0x does not encrypt its settings folder. Terminal history can contain secr
 
 - [Terms of use](https://pavii.tech/hyperox/terms)
 - [Privacy Policy](https://pavii.tech/hyperox/privacy)
+
+Guide: [is Claude Code safe to use at work?](https://app.hyper0x.org/guides/is-claude-code-safe-for-work/)
 
 # Troubleshooting
 
@@ -917,3 +939,5 @@ Sources: [conductor.build](https://www.conductor.build), [Conductor docs](https:
 - You want a tool with no default analytics. Hyper-0x [usage analytics](https://app.hyper0x.org/docs/privacy/) is on until you turn it off, and includes prompt text.
 
 What Hyper-0x checks, and what it does not: [agent security](https://app.hyper0x.org/docs/agent-security/).
+
+Guide: [terminal multiplexers for AI coding agents](https://app.hyper0x.org/guides/terminal-multiplexer-for-ai-agents/).
