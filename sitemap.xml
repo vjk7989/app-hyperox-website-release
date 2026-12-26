@@ -19,14 +19,13 @@
   <url><loc>https://app.hyper0x.org/docs/privacy/</loc></url>
   <url><loc>https://app.hyper0x.org/docs/troubleshooting/</loc></url>
   <url><loc>https://app.hyper0x.org/docs/compare/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/multiple-claude-code-sessions/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/terminal-multiplexer-for-ai-agents/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/is-claude-code-safe-for-work/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/dangerously-skip-permissions/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/is-mcp-safe/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/ai-coding-agent-security-vulnerabilities/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/owasp-top-10-coding-agents/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/excessive-agency/</loc></url>
-  <url><loc>https://app.hyper0x.org/guides/protect-coding-agent/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/multiple-claude-code-sessions/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/terminal-multiplexer-for-ai-agents/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/is-claude-code-safe-for-work/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/dangerously-skip-permissions/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/is-mcp-safe/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/ai-coding-agent-security-vulnerabilities/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/owasp-top-10-coding-agents/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/excessive-agency/</loc></url>
+  <url><loc>https://app.hyper0x.org/docs/protect-coding-agent/</loc></url>
 </urlset>

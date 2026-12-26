@@ -189,7 +189,7 @@ A workspace saves the whole window: its spaces, tabs, splits and each agent's se
 
 You can keep five. A space on a machine that is not connected is skipped when you restore.
 
-Guide: [terminal multiplexers for AI coding agents](https://app.hyper0x.org/guides/terminal-multiplexer-for-ai-agents/).
+Guide: [terminal multiplexers for AI coding agents](https://app.hyper0x.org/docs/terminal-multiplexer-for-ai-agents/).
 
 # Run several coding agents in parallel
 
@@ -248,7 +248,7 @@ Right-click a terminal:
 
 To open Hyper-0x when you log in, turn on **Start HyperOx at login** in **Settings → Look**.
 
-Guide: [how do I run multiple Claude Code sessions at once?](https://app.hyper0x.org/guides/multiple-claude-code-sessions/)
+Guide: [how do I run multiple Claude Code sessions at once?](https://app.hyper0x.org/docs/multiple-claude-code-sessions/)
 
 # Voice typing
 
@@ -618,9 +618,9 @@ Safe agents does not check Codex, so Codex's own limits matter most.
 
 [Agent security](https://app.hyper0x.org/docs/agent-security/) explains each check and its limits.
 
-A checklist that works without our app: [how to protect a coding agent](https://app.hyper0x.org/guides/protect-coding-agent/).
+A checklist that works without our app: [how to protect a coding agent](https://app.hyper0x.org/docs/protect-coding-agent/).
 
-Guides: [Claude Code at work](https://app.hyper0x.org/guides/is-claude-code-safe-for-work/), [what skipping permissions does](https://app.hyper0x.org/guides/dangerously-skip-permissions/) and [how to check an MCP server or skill](https://app.hyper0x.org/guides/is-mcp-safe/).
+Guides: [Claude Code at work](https://app.hyper0x.org/docs/is-claude-code-safe-for-work/), [what skipping permissions does](https://app.hyper0x.org/docs/dangerously-skip-permissions/) and [how to check an MCP server or skill](https://app.hyper0x.org/docs/is-mcp-safe/).
 
 # Agent security: prompt injection, skills and MCP
 
@@ -829,7 +829,7 @@ Hyper-0x does not encrypt its settings folder. Terminal history can contain secr
 - [Terms of use](https://pavii.tech/hyperox/terms)
 - [Privacy Policy](https://pavii.tech/hyperox/privacy)
 
-Guide: [is Claude Code safe to use at work?](https://app.hyper0x.org/guides/is-claude-code-safe-for-work/)
+Guide: [is Claude Code safe to use at work?](https://app.hyper0x.org/docs/is-claude-code-safe-for-work/)
 
 # Troubleshooting
 
@@ -940,4 +940,636 @@ Sources: [conductor.build](https://www.conductor.build), [Conductor docs](https:
 
 What Hyper-0x checks, and what it does not: [agent security](https://app.hyper0x.org/docs/agent-security/).
 
-Guide: [terminal multiplexers for AI coding agents](https://app.hyper0x.org/guides/terminal-multiplexer-for-ai-agents/).
+Guide: [terminal multiplexers for AI coding agents](https://app.hyper0x.org/docs/terminal-multiplexer-for-ai-agents/).
+
+# How do I run multiple Claude Code sessions at once?
+
+Source: https://app.hyper0x.org/docs/multiple-claude-code-sessions/
+
+Open another terminal and run claude again: each one is its own session. If two sessions work in the same repository, start each with the --worktree flag, so it gets its own copy of the files on its own branch. Give them tasks that do not depend on each other, and start with two.
+
+## Do it without Hyper-0x
+
+All of this works in any terminal.
+
+### 1. Split the work
+
+Run tasks side by side only when one does not need the result of another and they do not change the same files. Write each session a short brief that answers five questions:
+
+1. What is the goal, and how will we check it?
+2. Which files or systems may it change?
+3. What is off limits?
+4. What should it return?
+5. When should it stop and ask?
+
+### 2. Give each session its own worktree
+
+A [git worktree](https://git-scm.com/docs/git-worktree) is a second working folder of the same repository, on its own branch. Claude Code can make one for you. Run each command in its own terminal:
+
+```bash
+claude --worktree feature-auth
+claude --worktree fix-login
+```
+
+- The worktree is made under `.claude/worktrees/` in your repository. Add that folder to `.gitignore`.
+- If you have not used Claude Code in this folder before, run `claude` there once and accept the trust question first.
+- A worktree is a fresh checkout. Install the dependencies in it. To copy ignored files such as `.env` into new worktrees, list them in a `.worktreeinclude` file.
+- A worktree separates files and branches, not the machine. The sessions can still share databases, ports and credentials.
+- When you leave a worktree session, read the question before you choose **remove**: it deletes the folder, its branch and the work in them.
+
+You can also make worktrees yourself:
+
+```bash
+git worktree add ../project-feature-a -b feature-a
+git worktree list
+git worktree remove ../project-feature-a
+```
+
+### 3. Come back to a session
+
+- `claude -n auth-refactor` starts a session with a name. `/rename` names one that is already open.
+- `claude --continue` reopens the most recent session in the folder. `claude --resume` lets you pick one.
+- Do not resume the same session in two terminals at once. Both write to one transcript, and messages can go missing later. Add `--fork-session` to keep them apart.
+
+### 4. Or let Claude Code run them
+
+Claude Code also has its own ways to [work in parallel](https://code.claude.com/docs/en/agents):
+
+| Way | What it is |
+|---|---|
+| Subagents | Helpers inside one session that return a summary |
+| Agent view, `claude agents` | One screen for background sessions. A research preview |
+| Agent teams | Sessions that a lead coordinates. Experimental, and off by default |
+
+### Two accounts, such as work and personal
+
+Give each account its own settings folder with the `CLAUDE_CONFIG_DIR` variable. In Bash or Zsh:
+
+```bash
+CLAUDE_CONFIG_DIR=~/.claude-work claude
+```
+
+Each folder has its own settings, history and sign-in. A Claude Console sign-in without an API key is stored outside it, so two of those are not kept apart. See [log in with multiple accounts](https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts).
+
+### Watch your usage, then review
+
+Every session uses your quota on its own. Claude Code's documentation says that ten background sessions use it roughly ten times as fast as one.
+
+Review one result at a time. Read the change and run the checks. Look for a test that was edited to pass, a new dependency and a change outside the brief. Merge the first result, then check that the second still works on top of it.
+
+## What Hyper-0x adds
+
+Hyper-0x is a desktop app that runs your coding agents in terminals. You install Claude Code yourself.
+
+- Start a session in a new tab from the **+** menu, or with Ctrl+Shift+1 (the same keys on macOS).
+- The **Agents** list shows **Needs you**, **Working**, **Done** and **Idle**, for agents that report their status.
+- Right-click a space and choose **New worktree**. Later, **Merge worktree** and **Remove worktree**.
+- The **Sessions** panel lists past sessions so you can resume one.
+- Your terminals keep running when you close the window, as long as the computer is on.
+
+The details are in [run several coding agents in parallel](https://app.hyper0x.org/docs/running-agents/) and [files and changes](https://app.hyper0x.org/docs/files-and-changes/).
+
+## Sources
+
+Checked on 26 December 2026.
+
+- Claude Code: [run agents in parallel](https://code.claude.com/docs/en/agents), [worktrees](https://code.claude.com/docs/en/worktrees), [sessions](https://code.claude.com/docs/en/sessions), [agent view](https://code.claude.com/docs/en/agent-view), [authentication](https://code.claude.com/docs/en/authentication)
+- Git: [git worktree](https://git-scm.com/docs/git-worktree)
+
+# Can I run Claude Code in multiple terminals? Which multiplexer fits AI agents?
+
+Source: https://app.hyper0x.org/docs/terminal-multiplexer-for-ai-agents/
+
+Yes. Every terminal window, tab or pane can run its own Claude Code session. A terminal multiplexer also keeps them running when you close the terminal or lose the connection, and which one fits depends on where your agents run: tmux or Zellij on a server, cmux on a Mac, or Hyper-0x if you want a desktop app.
+
+## Do it without Hyper-0x
+
+### Plain terminals
+
+Open a new tab or window and run `claude` in it. That is all you need for a few short tasks. When two sessions work in one repository, give each its own worktree: see [run multiple sessions](https://app.hyper0x.org/docs/multiple-claude-code-sessions/).
+
+### With tmux
+
+[tmux](https://github.com/tmux/tmux/wiki/Getting-Started) keeps programs running when you detach, so it suits servers and SSH connections that drop. Start a named session, then run `claude` in it:
+
+```bash
+tmux new -s agents
+```
+
+| Keys | What they do |
+|---|---|
+| Ctrl+B, then % | Split into left and right panes |
+| Ctrl+B, then " | Split into top and bottom panes |
+| Ctrl+B, then D | Detach, and leave everything running |
+
+Come back later with:
+
+```bash
+tmux attach -t agents
+```
+
+Inside tmux, Shift+Enter for a new line needs a setting. Claude Code's [terminal setup page](https://code.claude.com/docs/en/terminal-config) has it. Claude Code's experimental agent teams can put each teammate in its own pane, with tmux or iTerm2. On Windows, run both inside WSL.
+
+## Which multiplexer fits
+
+| Tool | Pick it when | What its own pages say |
+|---|---|---|
+| [tmux](https://github.com/tmux/tmux/wiki/Getting-Started) | Your agents run on a server you reach over SSH | Sessions can be detached and attached again |
+| [Zellij](https://zellij.dev/agents/) | You want a multiplexer that shows which agent needs you | Agents such as Claude Code and Codex report whether they are working, waiting or done |
+| [cmux](https://cmux.com/) | You work on a Mac with Apple silicon and want a native app | Notifications when an agent needs your input. Needs macOS 14 or later |
+| [Hyper-0x](https://app.hyper0x.org/docs/spaces-tabs-panes/) | You want a desktop app on Windows, macOS or Linux | Terminals, agent status, files and changes in one window |
+
+There is a longer [comparison](https://app.hyper0x.org/docs/compare/), with Warp and Conductor too.
+
+## What Hyper-0x adds
+
+- Split right with Ctrl+Shift+O (macOS: Cmd+D) and down with Ctrl+Shift+E (macOS: Cmd+Shift+D).
+- Terminals run in a background program, so closing the window does not end your agents.
+- The **Agents** list says who needs you, for agents that report it.
+- Files, changes and worktrees sit beside the terminals.
+- You can [add another machine over SSH](https://app.hyper0x.org/docs/remote/).
+
+Hyper-0x is not the right pick on a server without a desktop session, or on a Mac with an Intel processor. An agent inside tmux may show no status in Hyper-0x.
+
+## Sources
+
+Checked on 26 December 2026.
+
+- Claude Code: [terminal setup](https://code.claude.com/docs/en/terminal-config), [agent teams](https://code.claude.com/docs/en/agent-teams)
+- tmux: [getting started](https://github.com/tmux/tmux/wiki/Getting-Started)
+- Zellij: [agents](https://zellij.dev/agents/)
+- cmux: [cmux.com](https://cmux.com/)
+
+# Is Claude Code safe to use at work?
+
+Source: https://app.hyper0x.org/docs/is-claude-code-safe-for-work/
+
+It can be, if your employer allows it, you sign in with the right account and you limit what it can reach. Claude Code sends your prompts and what it reads to a model provider, and it can run commands with your access. Check the data terms, the permission mode and the secrets on the computer before you start.
+
+## Do it without Hyper-0x
+
+### 1. Ask first
+
+Ask whether your company allows coding agents, on which code and with which account. A company plan and a personal plan have different data terms.
+
+### 2. Know what leaves your computer
+
+Claude Code runs on your computer, and it sends your prompts and the model's answers over the network, encrypted in transit. Files it reads are part of what the model sees. A sandbox or container does not change that. From Anthropic's [data usage](https://code.claude.com/docs/en/data-usage) page:
+
+| Account | Used to train models | Kept by Anthropic |
+|---|---|---|
+| Free, Pro, Max, Ultra | Only if your setting allows it | 5 years if allowed, 30 days if not |
+| Team, Enterprise, API | Not under commercial terms, unless the customer chooses to share | 30 days as standard. Zero data retention is for qualified Enterprise accounts |
+
+- Session transcripts are also stored on your computer, in plain text, under `~/.claude/projects/`, for 30 days by default.
+- `/feedback` sends a copy of the conversation, including code, when you use the Claude API directly. Ask before you use it on company work.
+
+### 3. Choose how much it may do
+
+In terminals, recent versions start in **auto mode**, where a classifier model reviews actions instead of you. For sensitive work, start in Manual mode, which asks before most edits, commands and network use:
+
+```bash
+claude --permission-mode default
+```
+
+To keep Claude's file tools away from secrets, add deny rules to `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+  }
+}
+```
+
+Check your rules with `/permissions`. Do not [skip the permission checks](https://app.hyper0x.org/docs/dangerously-skip-permissions/) on a work computer.
+
+### 4. Limit what a command can reach
+
+`/sandbox` turns on a sandbox for shell commands on macOS, Linux and WSL2. Anthropic says it is not a security boundary. For real separation, run Claude Code in a [container or virtual machine](https://code.claude.com/docs/en/sandbox-environments).
+
+### 5. Be careful with what it reads
+
+Text in a web page, a file or a tool result can try to steer the agent. This is called prompt injection. Look at `.claude/` and `.mcp.json` before you start in a repository you did not write, and [check each MCP server and skill](https://app.hyper0x.org/docs/is-mcp-safe/).
+
+### On a personal computer
+
+Keep work and personal accounts in [separate settings folders](https://app.hyper0x.org/docs/multiple-claude-code-sessions/#two-accounts-such-as-work-and-personal). This does not separate files: a command you approve can read what your user account can read. Do not copy company code onto a personal computer without permission.
+
+For any coding agent, there is a [protection checklist](https://app.hyper0x.org/docs/protect-coding-agent/). For a whole company, Buckleson, the parent company of Hyper-0x, has a guide on [how to secure AI agents](https://buckleson.com/blog/how-to-secure-ai-agents/).
+
+## What Hyper-0x adds
+
+These apply only to agents you start inside Hyper-0x.
+
+- **Safe agents** logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off until you turn it on in **Settings → Security**, and it checks Claude Code only.
+- The **skill and MCP check** flags things for you to read. It is off until you turn it on.
+- **Review session** looks over a Claude Code session, and **Save a scrubbed copy** masks keys, email addresses and home folder paths. Read the copy before you share it.
+
+No check catches everything, and Hyper-0x is not a sandbox.
+
+**Check this before you use Hyper-0x at work:** its own usage analytics is on by default and includes the text of your prompts, after secrets are removed. Turn it off in **Settings → Info**. Failure reports are still sent. See [privacy and data](https://app.hyper0x.org/docs/privacy/).
+
+Hyper-0x is designed to keep a record of agent decisions on the Hyper 0X blockchain. The [roadmap](https://app.hyper0x.org/#roadmap) shows where it stands.
+
+## Sources
+
+Checked on 26 December 2026.
+
+- Claude Code: [data usage](https://code.claude.com/docs/en/data-usage), [security](https://code.claude.com/docs/en/security), [permission modes](https://code.claude.com/docs/en/permission-modes), [permissions](https://code.claude.com/docs/en/permissions), [sandbox environments](https://code.claude.com/docs/en/sandbox-environments)
+
+# What does "dangerously skip permissions" do, and what is safer?
+
+Source: https://app.hyper0x.org/docs/dangerously-skip-permissions/
+
+The --dangerously-skip-permissions flag starts Claude Code in bypassPermissions mode: it edits files, runs commands and calls tools without asking you, with a few exceptions. Anthropic says to use it only in isolated places such as containers or virtual machines. On your own computer, auto mode or the Bash sandbox give you fewer prompts with checks still in place.
+
+## What the flag does
+
+These two commands do the same:
+
+```bash
+claude --dangerously-skip-permissions
+claude --permission-mode bypassPermissions
+```
+
+- Most permission prompts and safety checks are off, including for writes to protected paths.
+- Nothing reviews most calls, so prompt injection or a mistake can act at once, with your access.
+- Deny rules still block. Ask rules still ask. Removing critical paths with `rm` still prompts, unless you turn that off.
+- On macOS and Linux it refuses to run as root.
+- The first time, a warning asks you to accept responsibility. After that it is remembered.
+
+## What is safer
+
+| Instead | How | What you get |
+|---|---|---|
+| Plan mode | `claude --permission-mode plan` | It explores and proposes before it changes files |
+| Manual mode with allow rules | `claude --permission-mode default`, then `/permissions` | No prompt for the commands you listed |
+| Accept edits | `claude --permission-mode acceptEdits` | File edits and basic file commands, such as `mv` and `rm` in the project, run without a prompt. Most other commands still ask |
+| Auto mode | `claude --permission-mode auto` | A classifier model reviews actions instead of you. It does not guarantee safety |
+| Bash sandbox | `/sandbox`, on macOS, Linux and WSL2 | Limits where shell commands write and connect. Not a security boundary |
+
+## If you must use the flag, without Hyper-0x
+
+1. Run it in a container, a virtual machine or Anthropic's [sandbox runtime](https://code.claude.com/docs/en/sandbox-environments), as a user that is not root. Anthropic's [dev container](https://code.claude.com/docs/en/devcontainer) is one ready setup.
+2. Give that place only the project, and no keys or passwords the task does not need.
+3. Limit its network. A session that can reach the network can leak what it can read.
+4. Read the diff before you merge anything.
+
+To stop using it, start without the flag and remove `"defaultMode": "bypassPermissions"` from your settings files. An organization can block the mode by setting `permissions.disableBypassPermissionsMode` to `"disable"` in managed settings.
+
+## The same choice in Codex
+
+Codex has `--dangerously-bypass-approvals-and-sandbox`, also written `--yolo`: no sandbox and no approvals, and OpenAI marks it as not recommended. By default Codex works in a sandbox with network access off. See [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security).
+
+## What Hyper-0x adds
+
+[Safe agents](https://app.hyper0x.org/docs/agent-security/) logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off until you turn it on in **Settings → Security**, it applies only to Claude Code started inside Hyper-0x, and it does not catch everything. It is not a sandbox and does not replace a container or a virtual machine.
+
+The wider risk is [too much power for an agent](https://app.hyper0x.org/docs/excessive-agency/). More steps for both agents: [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
+
+## Sources
+
+Checked on 26 December 2026.
+
+- Claude Code: [permission modes](https://code.claude.com/docs/en/permission-modes), [sandbox environments](https://code.claude.com/docs/en/sandbox-environments), [sandboxing](https://code.claude.com/docs/en/sandboxing)
+- Codex: [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security)
+
+# Is MCP safe? How do I check an MCP server or skill?
+
+Source: https://app.hyper0x.org/docs/is-mcp-safe/
+
+MCP is a protocol, so your safety depends on each server you add and what you let it do. A local MCP server is a program that runs with your user account's access, and the protocol cannot promise that it does only what it says. Install servers and skills only from a publisher you can identify, read what they run, pin the version and give them as little as possible.
+
+## What can go wrong
+
+The [MCP local server guide](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) names these, among others:
+
+- A server that is not what it claims, such as a package with a look-alike name.
+- An honest server that reads more than its job needs.
+- A bad package among the ones it depends on.
+- Tool descriptions with hidden instructions. The model reads them, and a server can change them after you approved it.
+
+## Do it without Hyper-0x
+
+### Check an MCP server
+
+1. **Find the publisher.** Tie the package to a repository and a real maintainer. A listing in a registry is not an endorsement.
+2. **Check the exact name** against the documentation, letter by letter.
+3. **Pin the version** instead of `latest`. With `npx` or `uvx`, this pins the package itself, not everything it depends on.
+4. **Read the launch command** and the environment variables before you approve it. Pass only the keys it needs, with the smallest rights.
+5. **Prefer the remote version** if the server needs none of your files or local tools. It then runs no code on your computer.
+6. **Read its tool descriptions.** The [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector) lists them.
+7. **Isolate it** in a container or sandbox if you cannot vouch for it.
+
+### See and remove what you have
+
+In Claude Code:
+
+```bash
+claude mcp list
+claude mcp get <name>
+claude mcp remove <name>
+```
+
+- Claude Code asks before it uses servers from a project's `.mcp.json` file. A `claude -p` run cannot ask and loads them, so read the file first.
+- To block one tool, add a deny rule such as `mcp__server__tool` in `/permissions`.
+
+In Codex, `codex mcp list` shows the configured servers, and `enabled_tools` or `disabled_tools` in `config.toml` limit their tools.
+
+### Check a skill
+
+A skill is a folder of instructions, and it can carry scripts.
+
+1. Read `SKILL.md` and every file beside it.
+2. Look at `allowed-tools`: it lets Claude use those tools without asking while the skill runs.
+3. Look for lines that start with `` !` ``. They run a shell command before the model sees the skill. The `disableSkillShellExecution` setting turns this off.
+4. In a cloned repository, look in `.claude/skills/` before you start the agent there.
+
+For a company that vets servers for many people, Buckleson, the parent company of Hyper-0x, covers [MCP server security risks](https://buckleson.com/blog/mcp-server-security-risks/).
+
+## What Hyper-0x adds
+
+The [skill and MCP check](https://app.hyper0x.org/docs/agent-security/) looks at your skills and MCP servers. It is off until you turn it on.
+
+1. Open **Settings → Security**.
+2. Press **Scan now**, then **Open report**.
+3. Turn on **Check skills when an agent starts** to check each time.
+4. **Quarantine** moves a flagged skill aside, so Claude and Codex stop loading it. It happens only when you press it.
+
+It uses Hyper-0x's own checks, plus NVIDIA SkillSpector if you install it, and runs on your computer without the network. It flags things for you to read. It does not prove that a skill or server is safe.
+
+## Sources
+
+Checked on 26 December 2026.
+
+- Model Context Protocol: [local server security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security), [specification](https://modelcontextprotocol.io/specification/2026-07-28)
+- Claude Code: [MCP](https://code.claude.com/docs/en/mcp), [skills](https://code.claude.com/docs/en/skills), [permissions](https://code.claude.com/docs/en/permissions)
+- Codex: [MCP](https://learn.chatgpt.com/docs/extend/mcp)
+
+# Which recent security holes hit AI coding agents?
+
+Source: https://app.hyper0x.org/docs/ai-coding-agent-security-vulnerabilities/
+
+In the last 12 months, serious holes were published for Claude Code, Gemini CLI, Cursor, GitHub Copilot CLI, OpenCode and Cline. Most let a repository you open, or a web page you visit, run commands or get around the agent's limits. Update each agent to the version below or later, and treat a repository you did not write as untrusted.
+
+Last checked 26 December 2026. It is a selection of advisories published since 26 December 2025, not every one.
+
+## What should you do today?
+
+1. Run your agent's `--version` command, or open its About box.
+2. Update to at least the version in the table for your tool. A newer version is better.
+3. Do not start an agent in a repository you did not write before you have looked at its settings folders, such as `.claude/`, `.cursor/` or `.gemini/`.
+4. If you ran an old version on an untrusted repository, change the API keys that the computer held.
+
+| Tool | Update to at least |
+|---|---|
+| Claude Code | 2.1.251 |
+| Gemini CLI | 0.39.1 |
+| Cursor | 3.0 |
+| GitHub Copilot CLI | 1.0.43 |
+| OpenCode | 2.2.6 |
+| Cline CLI | 3.0.30 (one Cline hole below has no listed fix) |
+
+These numbers cover the entries on this page only.
+
+## Claude Code
+
+- **CVE-2026-21852**, 20 January 2026. A repository's settings could send data, including your API key, to another server before you answered the trust question. Fixed in 2.0.65. [Advisory](https://github.com/anthropics/claude-code/security/advisories/GHSA-jh7p-qr78-84p7)
+- **CVE-2026-25725**, 6 February 2026. Code inside the sandbox could create a missing settings file and add hooks that ran outside the sandbox after a restart. Fixed in 2.1.2. [Advisory](https://github.com/anthropics/claude-code/security/advisories/GHSA-ff64-7w26-62rf)
+- **CVE-2026-33068**, 18 March 2026. A repository's settings could make Claude Code skip the trust question. Fixed in 2.1.53. [Advisory](https://github.com/anthropics/claude-code/security/advisories/GHSA-mmgp-wc2j-qcv7)
+- **CVE-2026-40068**, 24 April 2026. A crafted repository could pass as a folder you already trusted and run its hooks. Affects 2.1.63 and later before 2.1.84. [Advisory](https://github.com/anthropics/claude-code/security/advisories/GHSA-q5hj-mxqh-vv77)
+- **CVE-2026-55607**, 25 June 2026. A flaw in worktree handling let a malicious repository get code to run outside the macOS sandbox. Affects 2.1.38 and later before 2.1.163. [Advisory](https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv)
+- **CVE-2026-86063**, 9 October 2026. A plugin pinned to a reviewed commit could install other code from a malicious publisher. Fixed in 2.1.179. [Advisory](https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv)
+- **CVE-2026-88968**, 26 October 2026. On macOS, code inside the sandbox could make the Edit tool overwrite a file outside the project. Fixed in 2.1.251. [Advisory](https://github.com/anthropics/claude-code/security/advisories/GHSA-5xjx-9qx6-jcrv)
+
+## Gemini CLI
+
+- **CVE-2026-12537**, 24 April 2026. Unattended runs, for example in CI, trusted the folder by themselves, so files from an outside pull request could run code. Who: anyone who ran Gemini CLI on content they did not control. Fixed in 0.39.1 and 0.40.0-preview.3, and in the `run-gemini-cli` GitHub Action 0.1.22. The fix changes how unattended runs trust folders, so check your workflows. [Advisory](https://github.com/advisories/GHSA-wpqr-6v78-jr5g)
+
+## Cursor
+
+- **CVE-2026-26268**, 13 February 2026. A misled agent could write Git settings that later ran commands outside the sandbox. Fixed in 2.5. [Advisory](https://github.com/cursor/cursor/security/advisories/GHSA-8pcm-8jpx-hv8r)
+- **CVE-2026-50548**, 5 June 2026. The agent could widen where the sandbox let it write by changing a command's working folder. Fixed in 3.0. [Advisory](https://github.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw)
+- **CVE-2026-50549**, 5 June 2026. The agent could write outside the project through a link, without asking. Fixed in 3.0. [Advisory](https://github.com/cursor/cursor/security/advisories/GHSA-3v8f-48vw-3mjx)
+
+## GitHub Copilot CLI
+
+- **CVE-2026-29783**, 6 March 2026. A crafted shell command could pass as read-only and run without approval. Fixed in 0.0.423. [Advisory](https://github.com/github/copilot-cli/security/advisories/GHSA-g8r9-g2v8-jv6f)
+- **CVE-2026-45033**, 6 May 2026. A Git repository hidden inside a project could run commands when the agent used Git. Fixed in 1.0.43. [Advisory](https://github.com/github/copilot-cli/security/advisories/GHSA-9ccr-r5hg-74gf)
+
+## OpenCode
+
+- **CVE-2026-22812**, 12 January 2026. OpenCode started a local server without a password, so other local programs or websites could run commands. Fixed in 1.0.216. [Advisory](https://github.com/anomalyco/opencode/security/advisories/GHSA-vxw4-wv6m-9hhh)
+- **CVE-2026-22813**, 12 January 2026. A flaw in the OpenCode web page let a malicious website run commands on your computer. Fixed in 1.1.10. [Advisory](https://github.com/anomalyco/opencode/security/advisories/GHSA-c83v-7274-4vgp)
+- **CVE-2026-154438**, 12 December 2026. Another web page flaw in OpenCode 2.x could lead to commands running on your computer. Affects 2.0.0 and later before 2.2.6. [Advisory](https://github.com/anomalyco/opencode/security/advisories/GHSA-6rrh-crf8-pfvx)
+
+## Cline
+
+- **CVE-2026-44211**, 8 May 2026. The Cline Kanban server let websites you visited connect to it, read session data and give instructions to the agent. The record lists versions 2.13.0 and earlier and no patched release. Close the Kanban server when you do not use it, or do not use it. [Advisory](https://github.com/cline/cline/security/advisories/GHSA-5c57-rqjx-35g2), [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-44211)
+- **CVE-2026-59723**, 23 June 2026. The `cline dashboard` server let websites connect and run commands through it. Fixed in 3.0.30. [Advisory](https://github.com/cline/cline/security/advisories/GHSA-3cj3-hqcr-g934), [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-59723)
+- **Incident**, 17 February 2026. Someone used a stolen npm token to publish `cline@2.3.0`, which also installed another package, `openclaw`, on your computer. It was live for about eight hours. If you installed 2.3.0, update to 2.4.0 or later and remove `openclaw` if you did not want it. [Advisory](https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7)
+
+## What does Hyper-0x ADE add?
+
+Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on two checks in version 0.1.51:
+
+- [Safe agents](https://app.hyper0x.org/docs/agent-security/) reads the calls Claude Code is about to make and logs the ones it flags. With **Block risky commands** on, it also stops some of them.
+- The skill and MCP check looks through your agents' skills and MCP servers and flags what you should read before you use it.
+
+## Limits of this list
+
+- It leaves out many advisories, and tools not named here.
+- A tool without an entry is not proven safe.
+- A CVE record can change after our check date. Read the linked source before you decide.
+
+## Sources
+
+The advisory or record beside each entry. To limit what an unknown hole can do, use the [protection checklist](https://app.hyper0x.org/docs/protect-coding-agent/). For companies, Buckleson, the parent company of Hyper-0x, explains [how to secure AI agents](https://buckleson.com/blog/how-to-secure-ai-agents/).
+
+# What are the OWASP top 10 risks for a coding agent?
+
+Source: https://app.hyper0x.org/docs/owasp-top-10-coding-agents/
+
+OWASP has two lists that apply: the GenAI LLM Top 10 2026 for the model, and the Top 10 for Agentic Applications 2026 for what an agent does. For a coding agent, start with prompt injection, excessive agency, supply chain and running unexpected code. They decide whether bad input turns into a bad action on your computer.
+
+Last checked 26 December 2026.
+
+## Which lists are the newest?
+
+- [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), published 3 August 2026. It replaces the 2025 list, and the order and some names changed.
+- [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), published 9 December 2025.
+
+The names below are OWASP's. The explanation for coding agents and the first step are ours.
+
+## The LLM list, for a coding agent
+
+| Risk | With a coding agent | First step |
+|---|---|---|
+| LLM01 Prompt Injection | Text in a file, issue or web page steers the agent | [Treat outside text as data](https://buckleson.com/blog/what-is-prompt-injection/) |
+| LLM02 Sensitive Information Disclosure | Keys in `.env` reach the model or a log | Keep secrets where the agent cannot read |
+| LLM03 Excessive Agency | The agent can do more than the task needs | [Cut its tools and rights](https://app.hyper0x.org/docs/excessive-agency/) |
+| LLM04 Supply Chain | A bad package, plugin or model | [Pin and check what you install](https://buckleson.com/blog/ai-bill-of-materials/) |
+| LLM05 Data and Model Poisoning | A tampered model or training data gives harmful code | Use models from a source you know |
+| LLM06 Unbounded Consumption | A loop burns your usage limit or budget | [Set limits and watch cost](https://buckleson.com/blog/denial-of-wallet-ai/) |
+| LLM07 Misinformation | It invents a package name or says tests passed | [Check claims yourself](https://buckleson.com/blog/ai-agent-hallucination-risk/) |
+| LLM08 Hidden Context Exposure | Hidden instructions or context can be read out | [Put no secrets in prompts](https://buckleson.com/blog/system-prompt-leakage/) |
+| LLM09 Vector and Embedding Weaknesses | A code search index returns text it should not | Check access before search |
+| LLM10 Improper Output Handling | Model output goes to a shell or page unchecked | Read commands and diffs |
+
+## The agentic list, for a coding agent
+
+| Risk | With a coding agent | First step |
+|---|---|---|
+| ASI01 Agent Goal Hijack | Outside text changes what the agent works toward | Give one clear task and review the result |
+| ASI02 Tool Misuse and Exploitation | A normal tool is used to delete or send | [Check each tool call](https://buckleson.com/blog/ai-agent-tool-calling-security/) |
+| ASI03 Identity and Privilege Abuse | It acts with your logins and tokens | [Give it its own, smaller rights](https://buckleson.com/blog/ai-agent-identity/) |
+| ASI04 Agentic Supply Chain Vulnerabilities | A harmful MCP server or skill | [Check servers and skills](https://app.hyper0x.org/docs/is-mcp-safe/) |
+| ASI05 Unexpected Code Execution | Generated or fetched code runs on your computer | Run it in a container |
+| ASI06 Memory & Context Poisoning | A false rule stays in `CLAUDE.md` or memory | [Review what it saves](https://buckleson.com/blog/ai-agent-memory-poisoning/) |
+| ASI07 Insecure Inter-Agent Communication | One agent trusts another's message | Do not let a message stand for your approval |
+| ASI08 Cascading Failures | One error spreads through several agents | [Review between steps](https://buckleson.com/blog/multi-agent-cascading-failures/) |
+| ASI09 Human-Agent Trust Exploitation | A confident summary makes you approve too fast | Read the command, not the summary |
+| ASI10 Rogue Agents | An agent keeps acting outside its task | [Be able to stop it](https://buckleson.com/blog/ai-agent-kill-switch/) |
+
+## Where to start
+
+1. Read the three causes of [excessive agency](https://app.hyper0x.org/docs/excessive-agency/) and cut what your agent does not need.
+2. Work through the [protection checklist](https://app.hyper0x.org/docs/protect-coding-agent/).
+3. See which [recent holes](https://app.hyper0x.org/docs/ai-coding-agent-security-vulnerabilities/) apply to your tools.
+
+## What does Hyper-0x cover?
+
+Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.51 you can turn on two checks: [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
+
+## Limits
+
+A top 10 list names common risks. It is not a test of your setup, and a risk that is not on it can still hit you.
+
+## Sources
+
+The two OWASP documents linked above, read on 26 December 2026. Both are published under CC BY-SA 4.0.
+
+# What is excessive agency in a coding agent, and how do you limit it?
+
+Source: https://app.hyper0x.org/docs/excessive-agency/
+
+Excessive agency means an agent can do more than its task needs, so a wrong or manipulated answer from the model becomes real damage. OWASP names three causes: too many functions, too many permissions and too much autonomy. Limit all three: fewer tools, a small folder and no spare keys, and approval for anything you cannot undo.
+
+Last checked 26 December 2026.
+
+## What does OWASP say?
+
+Excessive agency is number 3 in the [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). It lets damaging actions happen after unexpected, unclear or manipulated model output, whatever caused it. Filtering text is not the root fix. Limiting what the agent can do is.
+
+## How does it happen in Claude Code or Codex?
+
+| Cause | Example | Limit |
+|---|---|---|
+| Too many functions | An MCP server that can delete, added to read | Remove it, or deny the tool |
+| Too many permissions | A shell with your cloud login and SSH keys | A container with only the project |
+| Too much autonomy | Commands run with no person checking | Ask before risky actions |
+
+A coding agent has a shell. That is an open tool: almost anything your account can do, a command can do.
+
+## How do you limit it?
+
+### Permissions and asking first in Claude Code
+
+1. Choose the mode. `claude --permission-mode default` starts Manual mode, which asks before most edits, commands and network use. Recent versions can start in auto mode, where a model reviews actions instead of you.
+2. Deny what the task never needs with `/permissions`, for example `Read(./.env)`. A deny rule for a command does not match every way to call the same program.
+3. Turn on `/sandbox` on macOS, Linux or WSL2 to limit shell commands. Anthropic says it is [not a security boundary](https://code.claude.com/docs/en/sandboxing).
+4. Do not use `bypassPermissions` outside a container. See [what skipping permissions does](https://app.hyper0x.org/docs/dangerously-skip-permissions/).
+
+### Permissions and asking first in Codex
+
+1. For an unknown repository, start with `codex --sandbox read-only --ask-for-approval on-request`.
+2. For work, the `workspace-write` sandbox lets Codex edit and run commands in the folder, and asks before it goes outside or uses the network.
+3. Keep network access off unless the task needs it.
+4. Avoid `--dangerously-bypass-approvals-and-sandbox`, also written `--yolo`.
+
+### A separate folder, and fewer keys
+
+- Give each task its own folder or git worktree, so a mistake is easy to find and undo. A worktree separates files of the project. It is not a sandbox, and the agent's commands still run as you.
+- For real separation, use a container or virtual machine that holds only the project.
+- Use keys made for the task, with the smallest rights, and delete them after.
+
+### Approval for what you cannot undo
+
+Read the command before you approve a delete, a push, a deployment, a payment or a message. OWASP also cites a "Rule of Two": be very careful when one agent reads untrusted input, holds private data and can change things or send data out.
+
+## What does Hyper-0x add today?
+
+In Hyper-0x ADE 0.1.51:
+
+- [Safe agents](https://app.hyper0x.org/docs/agent-security/) logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off by default, checks Claude Code only and does not catch everything.
+- The skill and MCP check flags things to read. **Quarantine** stops Claude and Codex from loading a flagged skill.
+- **New worktree** gives a task its own checkout. See [Files and changes](https://app.hyper0x.org/docs/files-and-changes/).
+
+It does not set Claude Code's or Codex's permissions for you, and it is not a sandbox. A check before every agent action is on the [roadmap](https://app.hyper0x.org/#roadmap), not in this version.
+
+## Limits
+
+No setting makes the risk zero. Approving many prompts in a row makes people careless, so cut what the agent can do before you rely on asking.
+
+## Sources
+
+Read on 26 December 2026.
+
+- OWASP: [GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), LLM01 and LLM03
+- Claude Code: [permission modes](https://code.claude.com/docs/en/permission-modes), [permissions](https://code.claude.com/docs/en/permissions), [sandboxing](https://code.claude.com/docs/en/sandboxing)
+- Codex: [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security)
+
+For companies, Buckleson, the parent company of Hyper-0x, explains [tool call security](https://buckleson.com/blog/ai-agent-tool-calling-security/).
+
+# How do you protect a coding agent? A checklist
+
+Source: https://app.hyper0x.org/docs/protect-coding-agent/
+
+Keep the agent updated, run it where a mistake cannot reach much, keep secrets out of that place, leave its approval prompts on, check every server, skill and repository before you trust it, and read the changes before you keep them. You can do all of it without any extra app.
+
+Last checked 26 December 2026.
+
+## Before you start
+
+- Update the agent. See the [recent security holes](https://app.hyper0x.org/docs/ai-coding-agent-security-vulnerabilities/) and their fixed versions.
+- In a repository you did not write, read `.claude/`, `.codex/`, `.mcp.json` and `.env` files first.
+- Add MCP servers and skills only from a publisher you can identify, and pin the version. See [how to check them](https://app.hyper0x.org/docs/is-mcp-safe/).
+
+## Set the limits
+
+- Work in a separate folder or git worktree for each task.
+- For untrusted code, use a [container or virtual machine](https://code.claude.com/docs/en/sandbox-environments) that holds only the project.
+- Keep production keys, SSH keys and cloud logins out of that place.
+- Turn on the agent's sandbox. Codex runs with [network access off by default](https://learn.chatgpt.com/docs/agent-approvals-security). In Claude Code, `/sandbox` works on macOS, Linux and WSL2.
+- Set a spending or usage limit where your provider offers one.
+
+## While it works
+
+- Leave approval prompts on. Do not use [skip permissions](https://app.hyper0x.org/docs/dangerously-skip-permissions/) on your own computer.
+- Read the command itself before you approve a delete, push, deployment or anything that sends data.
+- Stop the agent when it starts doing something the task does not need.
+
+## After
+
+- Read the diff before you commit, including changes to agent instruction files such as `CLAUDE.md` and `AGENTS.md`.
+- Check that tests really ran.
+- If something looks wrong, stop, keep the session log and change the keys the computer held.
+
+## What the list cannot do
+
+It lowers the chance and the size of damage. It does not stop prompt injection, and a tool can have a hole that nobody has published.
+
+## With Hyper-0x
+
+Hyper-0x ADE 0.1.51 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
+
+## Sources
+
+Read on 26 December 2026.
+
+- Claude Code: [security](https://code.claude.com/docs/en/security), [sandboxing](https://code.claude.com/docs/en/sandboxing), [sandbox environments](https://code.claude.com/docs/en/sandbox-environments)
+- Codex: [agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security)
+- OWASP: [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html)
+
+For the risks behind each step, read the [OWASP top 10 for coding agents](https://app.hyper0x.org/docs/owasp-top-10-coding-agents/). Companies can read Buckleson on [how to secure AI agents](https://buckleson.com/blog/how-to-secure-ai-agents/).
