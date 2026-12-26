@@ -1,45 +1,48 @@
-# HyperOx
+# Hyper-0x ADE
 
-> HyperOx is a desktop terminal multiplexer for Claude Code, Codex and other coding agents. It is an interface for agentic security and observability.
+> Hyper-0x ADE (h0x ADE) is a desktop terminal multiplexer for Claude Code, Codex and other coding agents. It is an interface for agentic security and observability.
 
 - Runs on Windows 10 and 11 (64-bit), macOS on Apple silicon, and Linux (x86_64 and ARM64).
-- Agents are installed separately. Everything here applies only to agents started inside HyperOx.
-- Security checks are off until turned on. Safe agents covers Claude Code only. The skill and MCP check covers skills and MCP servers.
-- Not in the released app: blockchain records, zero-knowledge proofs (ZKPs), private data masking, team rules, built-in agent memory and the blocker for skills and MCP servers. The roadmap on the home page gives the status of each.
-- Install on macOS or Linux: `curl -fsSL https://github.com/buckleson/h0x-ADE-Releases/releases/latest/download/install.sh | sh`
-- Install in Windows PowerShell: `irm https://github.com/buckleson/h0x-ADE-Releases/releases/latest/download/install.ps1 | iex`
-- Release files: https://github.com/buckleson/h0x-ADE-Releases/releases/latest
+- Agents are installed separately. Everything here applies only to agents started inside Hyper-0x.
+- Security checks are turned on in Settings. Safe agents works with Claude Code. The skill and MCP check covers skills and MCP servers.
+- Hyper-0x is designed around blockchain security in three places: masking personal data (PII) before it leaves the computer, enforcing rules on what an agent may do, and keeping a record that shows a later change. The design builds on the Hyper 0X blockchain. See the roadmap for where each part stands, from available now to coming soon: https://app.hyper0x.org/#roadmap
+- Install on macOS or Linux: `curl -fsSL https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.sh | sh`
+- Install in Windows PowerShell: `irm https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.ps1 | iex`
+- Release files: https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest
+- Buckleson is the parent company of Hyper-0x and Pavii.
+- Also written hyper0x; called HyperOx before.
+- Profiles: https://www.linkedin.com/company/hyper-0x/, https://github.com/hyper-0x
 
 ## Start
 
-- [Installation](https://app.hyper0x.org/docs/installation/): Install HyperOx on Windows, macOS or Linux with one command, or download it.
-- [First launch](https://app.hyper0x.org/docs/first-launch/): Go through the first HyperOx screens, from sign-in, which you can skip, to your first space.
+- [Installation](https://app.hyper0x.org/docs/installation/): Install Hyper-0x ADE on Windows, macOS or Linux with one command, or download it.
+- [First launch](https://app.hyper0x.org/docs/first-launch/): Go through the first Hyper-0x screens, from sign-in, which you can skip, to your first space.
 
-## Use HyperOx
+## Use Hyper-0x
 
-- [Spaces, tabs and panes](https://app.hyper0x.org/docs/spaces-tabs-panes/): Use HyperOx as a terminal multiplexer for coding agents. Open, split and save your terminals.
+- [Spaces, tabs and panes](https://app.hyper0x.org/docs/spaces-tabs-panes/): Use Hyper-0x as a terminal multiplexer for coding agents. Open, split and save your terminals.
 - [Running agents](https://app.hyper0x.org/docs/running-agents/): Start coding agents, see which one needs you, and pick up old sessions.
 - [Voice typing](https://app.hyper0x.org/docs/voice-typing/): Talk instead of typing, and have your words typed into the terminal you started in.
 - [Files and changes](https://app.hyper0x.org/docs/files-and-changes/): Read and edit files, review diffs, commit, use worktrees and keep a to-do list.
 - [Keyboard shortcuts](https://app.hyper0x.org/docs/shortcuts/): Look up the default keys for Windows, Linux and macOS, and change the ones you want.
 - [Look and feel](https://app.hyper0x.org/docs/look-and-feel/): Pick a theme, a layout, fonts and size, and add panels of your own with mods.
 - [Remote machines and phone](https://app.hyper0x.org/docs/remote/): Run agents on your other computers over SSH, and check on them from your phone or Telegram.
-- [Updates](https://app.hyper0x.org/docs/updates/): How HyperOx and its terminal core update, and what happens if an update fails.
+- [Updates](https://app.hyper0x.org/docs/updates/): How Hyper-0x and its terminal core update, and what happens if an update fails.
 
 ## Agents, safely
 
-- [Safer Claude and Codex](https://app.hyper0x.org/docs/safer-agents/): Use Claude Code and Codex in a safer way, with the agent's own limits first and HyperOx's checks on top.
-- [Agent security](https://app.hyper0x.org/docs/agent-security/): Turn on the checks HyperOx has today, and know what they do not catch.
+- [Safer Claude and Codex](https://app.hyper0x.org/docs/safer-agents/): Use Claude Code and Codex in a safer way, with the agent's own limits first and Hyper-0x's checks on top.
+- [Agent security](https://app.hyper0x.org/docs/agent-security/): Turn on the checks Hyper-0x has today, and know what they do not catch.
 - [Observability](https://app.hyper0x.org/docs/observability/): See how much your coding agents worked, how many tokens they used and what they did.
 - [Token saving](https://app.hyper0x.org/docs/token-saving/): Token Saver shrinks large command output before Claude Code reads it. See when to use it.
 
 ## Help
 
-- [Privacy and data](https://app.hyper0x.org/docs/privacy/): See what HyperOx sends, what stays on your computer and how to turn analytics off.
-- [Troubleshooting](https://app.hyper0x.org/docs/troubleshooting/): Fix the HyperOx problems people are most likely to meet, from agents that do not start to failed updates.
-- [Compare HyperOx](https://app.hyper0x.org/docs/compare/): Choose a terminal multiplexer for AI coding agents by where you work and what you need to see. Each of these suits someone.
+- [Privacy and data](https://app.hyper0x.org/docs/privacy/): See what Hyper-0x sends, what stays on your computer and how to turn analytics off.
+- [Troubleshooting](https://app.hyper0x.org/docs/troubleshooting/): Fix the Hyper-0x problems people are most likely to meet, from agents that do not start to failed updates.
+- [Compare Hyper-0x](https://app.hyper0x.org/docs/compare/): Choose a terminal multiplexer for AI coding agents by where you work and what you need to see. Each of these suits someone.
 
 ## Optional
 
 - [All docs in one file](https://app.hyper0x.org/llms-full.txt): every guide as Markdown.
-- [Comparison](https://app.hyper0x.org/docs/compare/): HyperOx next to cmux, tmux, Zellij, Warp and Conductor.
+- [Comparison](https://app.hyper0x.org/docs/compare/): Hyper-0x next to cmux, tmux, Zellij, Warp and Conductor.
