@@ -5,6 +5,7 @@
 - Runs on Windows 10 and 11 (64-bit), macOS on Apple silicon, and Linux (x86_64 and ARM64).
 - Agents are installed separately. Everything here applies only to agents started inside HyperOx.
 - Security checks are off until turned on. Safe agents covers Claude Code only. The skill and MCP check covers skills and MCP servers.
+- Not in the released app: blockchain records, zero-knowledge proofs (ZKPs), private data masking, team rules, built-in agent memory and the blocker for skills and MCP servers. The roadmap on the home page gives the status of each.
 - Install on macOS or Linux: `curl -fsSL https://github.com/buckleson/h0x-ADE-Releases/releases/latest/download/install.sh | sh`
 - Install in Windows PowerShell: `irm https://github.com/buckleson/h0x-ADE-Releases/releases/latest/download/install.ps1 | iex`
 - Release files: https://github.com/buckleson/h0x-ADE-Releases/releases/latest
@@ -12,7 +13,7 @@
 ## Start
 
 - [Installation](https://app.hyper0x.org/docs/installation/): Install HyperOx on Windows, macOS or Linux with one command, or download it.
-- [First launch](https://app.hyper0x.org/docs/first-launch/): Go through the first screens, from sign-in to your first space.
+- [First launch](https://app.hyper0x.org/docs/first-launch/): Go through the first HyperOx screens, from sign-in, which you can skip, to your first space.
 
 ## Use HyperOx
 
@@ -23,19 +24,19 @@
 - [Keyboard shortcuts](https://app.hyper0x.org/docs/shortcuts/): Look up the default keys for Windows, Linux and macOS, and change the ones you want.
 - [Look and feel](https://app.hyper0x.org/docs/look-and-feel/): Pick a theme, a layout, fonts and size, and add panels of your own with mods.
 - [Remote machines and phone](https://app.hyper0x.org/docs/remote/): Run agents on your other computers over SSH, and check on them from your phone or Telegram.
-- [Updates](https://app.hyper0x.org/docs/updates/): Update HyperOx, and see what happens if an update fails.
+- [Updates](https://app.hyper0x.org/docs/updates/): How HyperOx and its terminal core update, and what happens if an update fails.
 
 ## Agents, safely
 
 - [Safer Claude and Codex](https://app.hyper0x.org/docs/safer-agents/): Use Claude Code and Codex in a safer way, with the agent's own limits first and HyperOx's checks on top.
 - [Agent security](https://app.hyper0x.org/docs/agent-security/): Turn on the checks HyperOx has today, and know what they do not catch.
-- [Observability](https://app.hyper0x.org/docs/observability/): See how much your agents worked, what they used and what they did.
-- [Token saving](https://app.hyper0x.org/docs/token-saving/): Shrink large command output before Claude Code reads it.
+- [Observability](https://app.hyper0x.org/docs/observability/): See how much your coding agents worked, how many tokens they used and what they did.
+- [Token saving](https://app.hyper0x.org/docs/token-saving/): Token Saver shrinks large command output before Claude Code reads it. See when to use it.
 
 ## Help
 
 - [Privacy and data](https://app.hyper0x.org/docs/privacy/): See what HyperOx sends, what stays on your computer and how to turn analytics off.
-- [Troubleshooting](https://app.hyper0x.org/docs/troubleshooting/): Fix the problems people are most likely to meet.
+- [Troubleshooting](https://app.hyper0x.org/docs/troubleshooting/): Fix the HyperOx problems people are most likely to meet, from agents that do not start to failed updates.
 - [Compare HyperOx](https://app.hyper0x.org/docs/compare/): Choose a terminal multiplexer for AI coding agents by where you work and what you need to see. Each of these suits someone.
 
 ## Optional

@@ -492,7 +492,7 @@ A mod that did not ship with HyperOx asks **Allow the mod to run?** before it ru
 
 If a layout change leaves you stuck, press Ctrl+Alt+Shift+Esc (macOS: Ctrl+Option+Shift+Esc) to reset the layout and keys.
 
-# Run coding agents over SSH, from your phone or Telegram
+# Run agents over SSH, by phone or Telegram
 
 Source: https://app.hyper0x.org/docs/remote/
 
@@ -668,7 +668,7 @@ Coming next None of the following is in the app yet. It may change before it shi
 
 **Keep reviewing what your agents do.** Read commands before you approve them, look at the diff before you commit, and don't give an agent secrets it doesn't need.
 
-# Observability for coding agents: tokens, cost and sessions
+# Coding agent observability: tokens and cost
 
 Source: https://app.hyper0x.org/docs/observability/
 
