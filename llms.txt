@@ -4,7 +4,7 @@
 
 - Runs on Windows 10 and 11 (64-bit), macOS on Apple silicon, and Linux (x86_64 and ARM64).
 - Agents are installed separately. Everything here applies only to agents started inside Hyper-0x.
-- Security checks are turned on in Settings. Safe agents works with Claude Code. The skill and MCP check covers skills and MCP servers.
+- Safe agents and the skill and MCP check are turned on in Settings, the action checks for Claude Code in a settings file. Safe agents works with Claude Code. The skill and MCP check covers skills and MCP servers.
 - Hyper-0x is designed around blockchain security in three places: masking personal data (PII) before it leaves the computer, enforcing rules on what an agent may do, and keeping a record that shows a later change. The design builds on the Hyper 0X blockchain. See the roadmap for where each part stands, from available now to coming soon: https://app.hyper0x.org/#roadmap
 - Install on macOS or Linux: `curl -fsSL https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.sh | sh`
 - Install in Windows PowerShell: `irm https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.ps1 | iex`

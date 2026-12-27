@@ -21,11 +21,11 @@ Git is needed for the Changes panel and worktrees, and SSH for remote machines. 
 1. Pick your system in the box at the top of this page.
 2. Copy the command.
 3. Paste it into a terminal and press Enter.
-4. Open HyperOx from the Start menu or your apps, or run `h0x-ade`.
+4. Open **HyperOx** from the Start menu or your Mac's Applications, or **Hyper-0x ADE** from your Linux apps. Or run `h0x-ade`.
 
 You don't need administrator rights.
 
-> Hyper-0x was called HyperOx before. Download files, the Start menu entry and some screens of version 0.1.51 show that name. It is the same app. Some people write the name as hyper0x.
+> Hyper-0x was called HyperOx before. In version 0.1.52 the download files, the Start menu entry and the Mac app have that name. It is the same app. Some people write the name as hyper0x.
 
 ## What the script does
 
@@ -59,7 +59,7 @@ Get a file from the [latest release](https://github.com/hyper-0x/h0x-ADE-Release
 | macOS | `HyperOx-macos-aarch64.dmg` | Open it and move Hyper-0x to Applications |
 | Linux | `h0x-ade-linux-x86_64.tar.gz` or `h0x-ade-linux-aarch64.tar.gz` | Unpack it and run `h0x-ade`. The command above also adds a menu entry, so it is the easier way |
 
-If Hyper-0x starts and can't find `h0x-core`, it shows "HyperOx needs h0x-core". Press **Install it for me**.
+If Hyper-0x starts and can't find `h0x-core`, it shows "Hyper-0x ADE needs h0x-core". Press **Install it for me**.
 
 Downloads may not be code-signed, so Windows or macOS can warn you before the first start.
 
@@ -85,13 +85,13 @@ Hyper-0x looks for updates by itself and tells you in the corner. See [Updates](
 
 ## Uninstall
 
-If you turned on **Start HyperOx at login**, turn it off first. Then stop your terminals, because closing the window does not stop them. In a terminal outside Hyper-0x, run this, then quit Hyper-0x:
+If you turned on **Start Hyper-0x ADE at login**, turn it off first. Then stop your terminals, because closing the window does not stop them. In a terminal outside Hyper-0x, run this, then quit Hyper-0x:
 
 ```sh
 h0x-core server stop
 ```
 
-**Windows, installed with `HyperOx-Setup-x64.exe`:** open Windows Settings, then Apps, and uninstall **HyperOx**. It removes the app, its PATH entries and the `h0x-core` that the installer put there.
+**Windows, installed with `HyperOx-Setup-x64.exe`:** open Windows Settings, then Apps, and uninstall **Hyper-0x ADE**. If you first installed an older version, it can be listed as **HyperOx**. It removes the app, its PATH entries and the `h0x-core` that the installer put there.
 
 **All other installs** have no uninstaller. Delete what the table under [Where things go](#where-things-go) lists.
 
@@ -111,7 +111,7 @@ Source: https://app.hyper0x.org/docs/first-launch/
 
 ## Sign in, or skip
 
-The first screen says **Welcome to HyperOx**.
+The first screen says **Welcome to Hyper-0x ADE**.
 
 1. Tick **I agree to the Terms and Privacy Policy**. You need to tick it even if you skip signing in.
 2. Press **Sign in with your browser** to use Google, GitHub or email, or press **Skip sign-in**.
@@ -124,7 +124,7 @@ Read the [Terms](https://pavii.tech/hyperox/terms) and the [Privacy Policy](http
 
 ## The welcome window
 
-A **Welcome to HyperOx** window opens over the app, with four pages.
+A **Welcome to Hyper-0x** window opens over the app, with four pages.
 
 1. **Hyper-0x runs your terminals in the background.** Close the app and your agents keep working. Pick the appearance and size here.
 2. **Add your other machines.** Choose a host from your SSH settings, or press **Not now**.
@@ -246,7 +246,7 @@ Right-click a terminal:
 - **Restart agent** stops an idle agent and resumes the same session, for example after an agent updates itself. It does not work in the Windows Command Prompt. If it can't be done safely, nothing is typed and Hyper-0x tells you why.
 - **Auto-resume** is on for each terminal unless you turn it off.
 
-To open Hyper-0x when you log in, turn on **Start HyperOx at login** in **Settings → Look**.
+To open Hyper-0x when you log in, turn on **Start Hyper-0x ADE at login** in **Settings → Look**.
 
 Guide: [how do I run multiple Claude Code sessions at once?](https://app.hyper0x.org/docs/multiple-claude-code-sessions/)
 
@@ -345,7 +345,7 @@ Windows and Linux use the same keys. Plain Ctrl+letter goes to the program in yo
 | Voice typing: start and stop | Ctrl+Shift+M | Ctrl+Shift+M | Cmd+Shift+M |
 | Reset the layout and keys | Ctrl+Alt+Shift+Esc | Ctrl+Alt+Shift+Esc | Ctrl+Option+Shift+Esc |
 | Quit | Ctrl+Shift+Q | Ctrl+Shift+Q | Cmd+Q |
-| Hide HyperOx | None | None | Cmd+H |
+| Hide Hyper-0x | None | None | Cmd+H |
 | Hide other apps | None | None | Cmd+Option+H |
 
 ## Spaces
@@ -530,17 +530,13 @@ Pairing needs you to be signed in.
    - **Through Tailscale**, with Tailscale on both on the same account
    - **From anywhere (Cloudflare)**, where traffic passes through Cloudflare
    - **Through my VPS**, a server you added as a machine
-3. Press **Start and show QR**, or **Pair phone**, and scan the code.
+3. Press **Start and show QR**, or **Pair phone**, and scan the code with your phone. It opens the panel in the phone's browser. A code works once and expires. **New code** makes another.
 
 A paired device can reach your terminals. **Lock** stops paired devices from running commands until you unlock. The page also lists paired devices and recent activity.
 
 ### Browser login
 
 **Browser login** lets a browser sign in to the web panel with a username, a password of at least 12 characters and a code from an authenticator app. Hyper-0x shows ten one-time recovery codes. Save them then, because they are not shown again.
-
-## Android app
-
-Open **Settings → Machines** and scan the QR code under **Mobile app** to download the Android app file (APK). Versions in Google Play and the App Store come Later
 
 ## Telegram
 
@@ -667,11 +663,22 @@ The check flags things for you to read. It does not prove a skill is safe.
 
 In **Settings → Profile**, under **This session**, **Review session** looks over the current Claude Code session. See [Observability](https://app.hyper0x.org/docs/observability/).
 
+## Action checks for Claude Code
+
+`h0x-core` 0.1.30, which comes with Hyper-0x ADE 0.1.52, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
+
+1. Set `guard = "on"` in `~/.config/h0x-core/config.toml`. On Windows it is `%APPDATA%\h0x-core\config.toml`.
+2. Start a new Claude Code session in Hyper-0x. It needs Claude Code 2.1.295 or later.
+
+Fixed rules on your computer answer allow, ask you, or block, for example when an action reads keys, sends data out or installs packages. A session that can't be checked still starts, and prints a line that says it is **NOT checked**.
+
+If a check crashes or takes too long, Claude Code blocks that action. In a `claude -p` run nobody can answer a question, so an action that would ask you is refused.
+
 ## On the roadmap
 
 Hyper-0x is being built to add these checks. See [the roadmap](https://app.hyper0x.org/#roadmap) for where each part stands.
 
-- **A check before every agent action**, using fixed rules on your computer. The answer is allow, ask you, or block.
+- **A check before every action, for every agent**, using fixed rules on your computer. The answer is allow, ask you, or block.
 - **Skill and MCP blocker**: new or changed skills, plugins and MCP servers stay off until you allow them.
 - **Sandbox** on macOS, Linux and WSL, to limit what a command can reach. Not on Windows without WSL.
 - **Ask before an agent changes its own instructions**, such as `CLAUDE.md` or `AGENTS.md`.
@@ -680,7 +687,7 @@ Hyper-0x is being built to add these checks. See [the roadmap](https://app.hyper
 ## Limits
 
 - No check catches everything.
-- In our own test of new attacks, the coming command checker caught about 6 in 10. About 4 in 10 got through. The test was small and we chose the attacks, so it is not a measure of real-world attacks.
+- In our own test of new attacks, the action checks caught about 6 in 10. About 4 in 10 got through. The test was small and we chose the attacks, so it is not a measure of real-world attacks.
 - A check reads what an agent asks to do. It can't see everything a program does once it runs.
 - A mod you allow has your access. See [Look and feel](https://app.hyper0x.org/docs/look-and-feel/#mods).
 
@@ -784,7 +791,7 @@ Sent to PostHog, in the EU:
 - Token counts, estimated cost and tokens saved.
 - **The text of your prompts to agents**, after `h0x-core` removes secrets it finds, cut to 2,000 characters. If it can't clean a prompt, it does not send it. No filter finds every secret, so turn analytics off if your prompts are sensitive.
 - Update events, such as a check or a download.
-- Your answer to "How did you find HyperOx?", if you gave one.
+- Your answer to "How did you find Hyper-0x?", if you gave one.
 
 Events carry a random ID made on your computer. **When you are signed in, they are linked to your Hyper-0x account ID.** No usage analytics is sent until you have agreed to the terms and closed the welcome window.
 
@@ -1372,7 +1379,7 @@ These numbers cover the entries on this page only.
 
 ## What does Hyper-0x ADE add?
 
-Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on two checks in version 0.1.51:
+Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.52, for example:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) reads the calls Claude Code is about to make and logs the ones it flags. With **Block risky commands** on, it also stops some of them.
 - The skill and MCP check looks through your agents' skills and MCP servers and flags what you should read before you use it.
@@ -1440,7 +1447,7 @@ The names below are OWASP's. The explanation for coding agents and the first ste
 
 ## What does Hyper-0x cover?
 
-Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.51 you can turn on two checks: [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
+Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.52 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
 
 ## Limits
 
@@ -1500,13 +1507,13 @@ Read the command before you approve a delete, a push, a deployment, a payment or
 
 ## What does Hyper-0x add today?
 
-In Hyper-0x ADE 0.1.51:
+In Hyper-0x ADE 0.1.52:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off by default, checks Claude Code only and does not catch everything.
 - The skill and MCP check flags things to read. **Quarantine** stops Claude and Codex from loading a flagged skill.
 - **New worktree** gives a task its own checkout. See [Files and changes](https://app.hyper0x.org/docs/files-and-changes/).
 
-It does not set Claude Code's or Codex's permissions for you, and it is not a sandbox. A check before every agent action is on the [roadmap](https://app.hyper0x.org/#roadmap), not in this version.
+It does not set Claude Code's or Codex's permissions for you, and it is not a sandbox. [Action checks for Claude Code](https://app.hyper0x.org/docs/agent-security/#action-checks-for-claude-code) are off by default. The same check for every agent is on the [roadmap](https://app.hyper0x.org/#roadmap).
 
 ## Limits
 
@@ -1562,7 +1569,7 @@ It lowers the chance and the size of damage. It does not stop prompt injection, 
 
 ## With Hyper-0x
 
-Hyper-0x ADE 0.1.51 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
+Hyper-0x ADE 0.1.52 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
 
 ## Sources
 
