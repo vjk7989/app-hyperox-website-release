@@ -25,7 +25,7 @@ Git is needed for the Changes panel and worktrees, and SSH for remote machines. 
 
 You don't need administrator rights.
 
-> Hyper-0x was called HyperOx before. In version 0.1.52 the download files, the Start menu entry and the Mac app have that name. It is the same app. Some people write the name as hyper0x.
+> Hyper-0x was called HyperOx before. In version 0.1.53 the download files, the Start menu entry and the Mac app have that name. It is the same app. Some people write the name as hyper0x.
 
 ## What the script does
 
@@ -118,7 +118,7 @@ The first screen says **Welcome to Hyper-0x ADE**.
 
 You don't need an account. Spaces, terminals and agents work without one. Pairing a phone or Telegram needs you to sign in. You can sign in later in **Settings → Profile**.
 
-Read the [Terms](https://pavii.tech/hyperox/terms) and the [Privacy Policy](https://pavii.tech/hyperox/privacy). [Privacy and data](https://app.hyper0x.org/docs/privacy/) says what Hyper-0x sends.
+[Privacy and data](https://app.hyper0x.org/docs/privacy/) says what Hyper-0x sends.
 
 > Usage analytics is on by default and includes the text of your prompts to agents, with secrets removed. You can turn it off in **Settings → Info**.
 
@@ -298,6 +298,8 @@ Open a panel with its button in the tab bar. Each space remembers which panel it
 3. Make a new file or folder from the panel.
 
 If a file changes on disk while you edit it, Hyper-0x asks you to **Reload** or **Keep mine**. Files on remote machines are read-only. The list shows up to 500 entries per folder and 5,000 in total.
+
+In a terminal, Ctrl+click (macOS: Cmd+click) on a file opens documents and pictures of well-known types in their usual app. Text files in your home folder or your spaces open in the editor. Most other files are shown in their folder. The Files panel does the same, but it opens a file without an extension, such as .gitignore, as text.
 
 ## Changes
 
@@ -534,6 +536,8 @@ Pairing needs you to be signed in.
 
 A paired device can reach your terminals. **Lock** stops paired devices from running commands until you unlock. The page also lists paired devices and recent activity.
 
+When the program in front is not an agent that Hyper-0x knows, you are asked before an answer, text or keys go to it. The question names the terminal, the program and its folder, and shows the keys or the number of characters. **Interrupt** never asks.
+
 ### Browser login
 
 **Browser login** lets a browser sign in to the web panel with a username, a password of at least 12 characters and a code from an authenticator app. Hyper-0x shows ten one-time recovery codes. Save them then, because they are not shown again.
@@ -665,7 +669,7 @@ In **Settings → Profile**, under **This session**, **Review session** looks ov
 
 ## Action checks for Claude Code
 
-`h0x-core` 0.1.30, which comes with Hyper-0x ADE 0.1.52, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
+`h0x-core` 0.1.31, which comes with Hyper-0x ADE 0.1.53, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
 
 1. Set `guard = "on"` in `~/.config/h0x-core/config.toml`. On Windows it is `%APPDATA%\h0x-core\config.toml`.
 2. Start a new Claude Code session in Hyper-0x. It needs Claude Code 2.1.295 or later.
@@ -779,7 +783,7 @@ Source: https://app.hyper0x.org/docs/privacy/
 1. Open **Settings → Info**.
 2. Turn off **Share usage analytics**.
 
-Or set `"share_analytics": false` in `settings.json` in your Hyper-0x settings folder. You can also opt out by email; the [Privacy Policy](https://pavii.tech/hyperox/privacy) says how. When you turn it off, events already waiting are sent, then sending stops.
+Or set `"share_analytics": false` in `settings.json` in your Hyper-0x settings folder. When you turn it off, events already waiting are sent, then sending stops.
 
 ## What usage analytics sends
 
@@ -830,11 +834,6 @@ The part above is about the app. This website, app.hyper0x.org, counts visits wi
 | Terminals, history and logs | `%LOCALAPPDATA%\h0x-core` | `~/.local/state/h0x-core` |
 
 Hyper-0x does not encrypt its settings folder. Terminal history can contain secrets. Sign-in tokens are kept in the macOS Keychain, the Linux secret store or a Windows-protected file. On macOS and Linux, a file only your user can read is used if the store is not available.
-
-## Terms and policy
-
-- [Terms of use](https://pavii.tech/hyperox/terms)
-- [Privacy Policy](https://pavii.tech/hyperox/privacy)
 
 Guide: [is Claude Code safe to use at work?](https://app.hyper0x.org/docs/is-claude-code-safe-for-work/)
 
@@ -1379,7 +1378,7 @@ These numbers cover the entries on this page only.
 
 ## What does Hyper-0x ADE add?
 
-Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.52, for example:
+Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.53, for example:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) reads the calls Claude Code is about to make and logs the ones it flags. With **Block risky commands** on, it also stops some of them.
 - The skill and MCP check looks through your agents' skills and MCP servers and flags what you should read before you use it.
@@ -1447,7 +1446,7 @@ The names below are OWASP's. The explanation for coding agents and the first ste
 
 ## What does Hyper-0x cover?
 
-Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.52 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
+Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.53 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
 
 ## Limits
 
@@ -1507,7 +1506,7 @@ Read the command before you approve a delete, a push, a deployment, a payment or
 
 ## What does Hyper-0x add today?
 
-In Hyper-0x ADE 0.1.52:
+In Hyper-0x ADE 0.1.53:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off by default, checks Claude Code only and does not catch everything.
 - The skill and MCP check flags things to read. **Quarantine** stops Claude and Codex from loading a flagged skill.
@@ -1569,7 +1568,7 @@ It lowers the chance and the size of damage. It does not stop prompt injection, 
 
 ## With Hyper-0x
 
-Hyper-0x ADE 0.1.52 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
+Hyper-0x ADE 0.1.53 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
 
 ## Sources
 
