@@ -118,7 +118,7 @@ The first screen says **Welcome to Hyper-0x ADE**.
 
 You don't need an account. Spaces, terminals and agents work without one. Pairing a phone or Telegram needs you to sign in. You can sign in later in **Settings → Profile**.
 
-[Privacy and data](https://app.hyper0x.org/docs/privacy/) says what Hyper-0x sends.
+Read the [Privacy Policy](https://app.hyper0x.org/privacy/). [Privacy and data](https://app.hyper0x.org/docs/privacy/) says what Hyper-0x sends.
 
 > Usage analytics is on by default and includes the text of your prompts to agents, with secrets removed. You can turn it off in **Settings → Info**.
 
@@ -771,11 +771,13 @@ Smart routing picks tools and a model for tasks you start with a prompt. Log and
 
 Source: https://app.hyper0x.org/docs/privacy/
 
+The [Privacy Policy](https://app.hyper0x.org/privacy/) says how we handle your data, and this page has more detail about the app. You can write to info@pavii.tech to have your data deleted or its collection stopped for good.
+
 ## In short
 
 - **Usage analytics is on by default.** It includes the **text of the prompts** you type to agents, after secrets are removed and cut to 2,000 characters.
 - You can turn it off.
-- **Failure reports are always sent**, even with analytics off.
+- **Failure reports are always sent**, even with analytics off. If you don't want them either, write to info@pavii.tech.
 - You don't need an account.
 
 ## Turn off usage analytics
@@ -789,22 +791,29 @@ Or set `"share_analytics": false` in `settings.json` in your Hyper-0x settings f
 
 Sent to PostHog, in the EU:
 
-- App version, operating system and processor type.
-- Which features and agents you use.
-- Model names, and the names of tools, MCP servers and skills.
-- Token counts, estimated cost and tokens saved.
-- **The text of your prompts to agents**, after `h0x-core` removes secrets it finds, cut to 2,000 characters. If it can't clean a prompt, it does not send it. No filter finds every secret, so turn analytics off if your prompts are sensitive.
-- Update events, such as a check or a download.
+- App: version, when it starts and closes, how it was started, how long it runs and how long it takes to open, update checks, downloads and results.
+- Computer: operating system and its version, processor type and model, number of cores, memory, language and time zone, where the system gives them.
+- Installed tools: which of these are installed: Claude, Codex, Gemini, OpenCode, Amp, Cursor Agent, Aider, Goose, Copilot and Git. Also which common shells you use, such as PowerShell or zsh.
+- Your setup, as numbers: how many spaces, tabs, panes, terminals, remote machines and to-do lists you have, plus the layout and the window size range. Never their names or contents.
+- Features: panels, shortcuts and themes you use, including the names of themes and mods you made, whether Token Saver is on, whether you skipped sign-in, and which version of the terms you accepted.
+- Agents: which agents run, for how long, how many at once, whether they run on a remote machine, which models they use, how long answers take, how many prompts belong to one run, and whether installing an agent from the app worked.
+- Names of the tools, MCP servers and skills your agents use.
+- Tokens used, estimated cost and tokens saved.
+- **The text of your prompts to agents**, after `h0x-core` removes secrets it finds, cut to 2,000 characters. File paths in it are shortened, but names of folders and files can remain. If it can't clean a prompt, it does not send it. No filter finds every secret, so turn analytics off if your prompts are sensitive.
 - Your answer to "How did you find Hyper-0x?", if you gave one.
+- Which sign-in service you used, if you sign in.
+- The time of each event.
 
-Events carry a random ID made on your computer. **When you are signed in, they are linked to your Hyper-0x account ID.** No usage analytics is sent until you have agreed to the terms and closed the welcome window.
+Like any internet service, PostHog sees your internet address when it receives the data, and can work out an approximate location from it, such as your country or city.
+
+Events carry a random ID made on your computer. **When you are signed in, they are linked to your Hyper-0x account ID.** No usage analytics is sent until you have agreed to the terms.
 
 ## Failure reports
 
-If Hyper-0x crashes, or an install or update started in the app fails, it sends a report to the same service. The analytics switch does not turn these off. A report has:
+If Hyper-0x crashes, or an installation, an update or a check for updates fails, it sends a report to the same service. The analytics switch does not turn these reports off, and they can be sent before you agree to the terms. A report has:
 
-- What failed, and the error message, cut to 500 characters. File paths in it are removed or shortened.
-- After a crash, also the place in the program where it happened.
+- What failed, and the error message, cut to 500 characters. We shorten file paths, for example your home folder becomes `~`. The names of folders and files can remain.
+- The step or the place in the program where it happened, and the time.
 - The app version, how long the app had been running, and system details: operating system, processor, memory, language and time zone, where the system gives them.
 - A random ID made on your computer. A report of a failed install or update carries your Hyper-0x account ID instead when you are signed in.
 
@@ -819,7 +828,7 @@ Your agents are separate programs. What they send to their model providers is be
 - Checking for and downloading updates from GitHub.
 - Signing in, if you choose to, which goes through pavii.tech and Google's sign-in service.
 - Remote machines over SSH, and phone or Telegram remote control, if you set them up.
-- Downloads you ask for, such as Safe agents, OpenCode, or a speech model for voice typing from Hugging Face.
+- Downloads you ask for, such as Safe agents, OpenCode from opencode.ai or the npm registry, or a speech model for voice typing from Hugging Face.
 - Network requests made by mods you allow.
 
 ## This website

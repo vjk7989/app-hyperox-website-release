@@ -56,5 +56,6 @@
 
 ## Optional
 
+- [Privacy Policy](https://app.hyper0x.org/privacy/): what the app and this website collect, and how to have your data deleted.
 - [All docs in one file](https://app.hyper0x.org/llms-full.txt): every docs page as Markdown.
 - [Comparison](https://app.hyper0x.org/docs/compare/): Hyper-0x next to cmux, tmux, Zellij, Warp and Conductor.
