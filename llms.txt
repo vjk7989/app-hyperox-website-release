@@ -9,7 +9,6 @@
 - Install on macOS or Linux: `curl -fsSL https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.sh | sh`
 - Install in Windows PowerShell: `irm https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.ps1 | iex`
 - Release files: https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest
-- Buckleson is the parent company of Hyper-0x and Pavii.
 - Also written hyper0x; called HyperOx before.
 - Profiles: https://www.linkedin.com/company/hyper-0x/, https://github.com/hyper-0x
 

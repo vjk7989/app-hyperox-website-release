@@ -1,0 +1,1 @@
+import{t}from"./live.BbxOh1WV.js";import{t as e}from"./wake-light.ViehWBzV.js";var n=document.querySelector(`[data-play]`);t(n,t=>n.classList.toggle(`playing`,t),.2),e(document.querySelector(`.anat .fig`),t=>t.pointerType!==`touch`,[`pointermove`]);

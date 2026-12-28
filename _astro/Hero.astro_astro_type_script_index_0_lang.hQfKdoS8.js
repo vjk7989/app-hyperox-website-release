@@ -1,0 +1,1 @@
+import{t as e}from"./wake-light.ViehWBzV.js";e(document.querySelector(`.hero`),e=>e.type===`pointermove`!=(e.pointerType===`touch`));
