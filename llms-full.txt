@@ -118,7 +118,7 @@ The first screen says **Welcome to Hyper-0x ADE**.
 
 You don't need an account. Spaces, terminals and agents work without one. Pairing a phone or Telegram needs you to sign in. You can sign in later in **Settings → Profile**.
 
-Read the [Privacy Policy](https://app.hyper0x.org/privacy/). [Privacy and data](https://app.hyper0x.org/docs/privacy/) says what Hyper-0x sends.
+Read the [Terms of Use](https://app.hyper0x.org/terms/) and the [Privacy Policy](https://app.hyper0x.org/privacy/). [Privacy and data](https://app.hyper0x.org/docs/privacy/) says what Hyper-0x sends.
 
 > Usage analytics is on by default and includes the text of your prompts to agents, with secrets removed. You can turn it off in **Settings → Info**.
 
@@ -771,7 +771,7 @@ Smart routing picks tools and a model for tasks you start with a prompt. Log and
 
 Source: https://app.hyper0x.org/docs/privacy/
 
-The [Privacy Policy](https://app.hyper0x.org/privacy/) says how we handle your data, and this page has more detail about the app. You can write to info@pavii.tech to have your data deleted or its collection stopped for good.
+The [Privacy Policy](https://app.hyper0x.org/privacy/) says how we handle your data, and this page has more detail about the app. You can write to info@pavii.tech to have your data deleted or its collection stopped for good. The rules for using the app are in the [Terms of Use](https://app.hyper0x.org/terms/).
 
 ## In short
 
