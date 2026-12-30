@@ -1,6 +1,6 @@
 # Hyper-0x ADE docs
 
-> Hyper-0x ADE (h0x ADE) is a desktop terminal multiplexer for Claude Code, Codex and other coding agents. It is an interface for agentic security and observability.
+> Hyper-0x ADE (h0x ADE) is an Agentic Development Environment (ADE): a desktop terminal multiplexer for Claude Code, Codex and other coding agents. It is an interface for agentic security and observability.
 
 # Install Hyper-0x ADE on Windows, macOS and Linux
 
@@ -25,13 +25,13 @@ Git is needed for the Changes panel and worktrees, and SSH for remote machines. 
 
 You don't need administrator rights.
 
-> Hyper-0x was called HyperOx before. In version 0.1.54 the download files, the Start menu entry and the Mac app have that name. It is the same app. Some people write the name as hyper0x.
+> Hyper-0x was called HyperOx before. In version 0.1.55 the download files, the Start menu entry and the Mac app have that name. It is the same app. Some people write the name as hyper0x.
 
 ## What the script does
 
 1. Reads the latest release from GitHub.
 2. Downloads the app for your system and checks its checksum.
-3. Installs `h0x-core`, the background program that runs your terminals, if you don't have it. It installs the version the release asks for.
+3. Installs `h0x-core`, the background program that runs your terminals, if you don't have it. It installs the version the release asks for. On macOS and Linux it also updates an older one.
 4. Uses `h0x-core` to check the release signature on the download. Nothing from the app download is unpacked before that check passes.
 5. Puts the app in place and adds it to your menu.
 
@@ -48,6 +48,53 @@ On a first install, `h0x-core` itself is downloaded from GitHub over HTTPS and c
 On macOS and Linux the script tells you if `~/.local/bin` is not on your PATH. Add it to run `h0x-ade` from a terminal.
 
 The script needs `curl` and `tar`. Windows 10 version 1803 or newer already has both.
+
+## Other ways to install
+
+| Way | Command | Systems |
+|---|---|---|
+| npm | `npx hyper-0x-ade` | Windows, macOS and Linux, with Node.js 18 or newer |
+| Bun | `bunx hyper-0x-ade` | The same, and Node.js is not needed |
+| pnpm | `pnpm dlx hyper-0x-ade` | The same as npm |
+| Yarn 2 or newer | `yarn dlx hyper-0x-ade` | The same as npm |
+| Homebrew | `brew install hyper-0x/tap/hyper-0x-ade` | macOS and Linux |
+| Scoop | the two commands below | Windows |
+
+### npm, Bun, pnpm and Yarn
+
+The command downloads the install script of the latest release, checks its signature against the Hyper-0x release key and runs it. So the app goes to the same places as with the one-line command.
+
+- **Update:** run the same command again.
+- **Uninstall:** add `--uninstall` to the command on macOS and Linux, or `-Uninstall` on Windows. For npm that is `npx hyper-0x-ade --uninstall` or `npx hyper-0x-ade -Uninstall`.
+
+### Homebrew
+
+```sh
+brew install hyper-0x/tap/hyper-0x-ade
+```
+
+Start the app with `h0x-ade`. It offers to install `h0x-core` when it opens. On Linux, Homebrew adds no launcher entry or icon.
+
+On macOS the app is ad-hoc signed and not notarized by Apple. It stays in Homebrew's folder. To have it in your Applications folder:
+
+```sh
+ln -s "$(brew --prefix hyper-0x-ade)/libexec/HyperOx.app" ~/Applications/HyperOx.app
+```
+
+- **Update:** `brew upgrade`. On Linux the app does not update itself. On macOS it can, and Homebrew then shows the older version until the next `brew upgrade`.
+- **Uninstall:** `brew uninstall hyper-0x-ade`. It leaves `h0x-core`, settings and sessions in place.
+
+### Scoop
+
+```powershell
+scoop bucket add hyper-0x https://github.com/hyper-0x/scoop-bucket
+scoop install hyper-0x/hyper-0x-ade
+```
+
+The app offers to install `h0x-core` when it opens. Don't use both Scoop and the one-line command on one PC: you would get two copies.
+
+- **Update:** `scoop update hyper-0x-ade`. The app does not update itself here.
+- **Uninstall:** `scoop uninstall hyper-0x-ade`. It leaves `h0x-core`, settings and sessions in place.
 
 ## Download it instead
 
@@ -81,29 +128,38 @@ minisign -Vm HyperOx-Setup-x64.exe -P RWTEdqtOBn6VKQ/x9x3qWk/gIWUb/I1OlZXsTlHyrk
 
 ## Update
 
-Hyper-0x looks for updates by itself and tells you in the corner. See [Updates](https://app.hyper0x.org/docs/updates/). Running the install command again also updates the app.
+Hyper-0x looks for updates by itself and tells you in the corner. See [Updates](https://app.hyper0x.org/docs/updates/). Running the install command again also updates the app. With Scoop, and with Homebrew on Linux, the app does not update itself: see [Other ways to install](#other-ways-to-install).
 
 ## Uninstall
 
-If you turned on **Start Hyper-0x ADE at login**, turn it off first. Then stop your terminals, because closing the window does not stop them. In a terminal outside Hyper-0x, run this, then quit Hyper-0x:
+Uninstalling removes the app, `h0x-core`, and `h0x` if its own installer put it there, along with start at login, menu entries and the `PATH` entries the installers added. It asks before it ends running terminals. Your settings and sessions stay unless you ask for them to go.
+
+**macOS and Linux**, in a terminal outside Hyper-0x:
 
 ```sh
-h0x-core server stop
+curl -fsSL https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.sh | sh -s -- --uninstall
 ```
 
-**Windows, installed with `HyperOx-Setup-x64.exe`:** open Windows Settings, then Apps, and uninstall **Hyper-0x ADE**. If you first installed an older version, it can be listed as **HyperOx**. It removes the app, its PATH entries and the `h0x-core` that the installer put there.
+**Windows**, in a terminal outside Hyper-0x:
 
-**All other installs** have no uninstaller. Delete what the table under [Where things go](#where-things-go) lists.
+```powershell
+powershell -c "& ([scriptblock]::Create((irm https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.ps1))) -Uninstall"
+```
+
+**Windows, installed with `HyperOx-Setup-x64.exe`:** open Windows Settings, then Apps, and uninstall **Hyper-0x ADE**. If you first installed an older version, it can be listed as **HyperOx**. It removes the app, `h0x-core` and `h0x`.
+
+If you unpacked the `.tar.gz` yourself, also delete the folder you unpacked.
 
 ### What stays behind
 
-Your settings and your terminal history stay on the computer after uninstalling. Delete these folders if you want them gone. Terminal history can contain secrets.
+Your settings and your terminal history stay on the computer after uninstalling. To remove them too, add `--remove-data` after `--uninstall`, or `-RemoveData` after `-Uninstall`; it removes them after you type `yes`. You can also delete these folders yourself. Terminal history can contain secrets. Sign-in entries in the Mac keychain or the Linux keyring are not removed; with `--remove-data` the command lists them.
 
 | What | Windows | macOS and Linux |
 |---|---|---|
 | Settings, keys, layouts, themes, mods, to-do lists | `%USERPROFILE%\.config\h0x-ade` | `~/.config/h0x-ade` |
 | Terminal history and logs | `%LOCALAPPDATA%\h0x-core` | `~/.local/state/h0x-core` |
 | Core settings | `%APPDATA%\h0x-core` | `~/.config/h0x-core` |
+| `h0x` settings and state | `%APPDATA%\h0x`, `%LOCALAPPDATA%\h0x` | `~/.config/h0x`, `~/.local/state/h0x` |
 
 # First launch
 
@@ -115,6 +171,8 @@ The first screen says **Welcome to Hyper-0x ADE**.
 
 1. Tick **I agree to the Terms and Privacy Policy**. You need to tick it even if you skip signing in.
 2. Press **Sign in with your browser** to use Google, GitHub or email, or press **Skip sign-in**.
+
+While the app waits for your browser, you can copy the sign-in link, open it again or skip. It waits up to 15 minutes.
 
 You don't need an account. Spaces, terminals and agents work without one. Pairing a phone or Telegram needs you to sign in. You can sign in later in **Settings → Profile**.
 
@@ -227,9 +285,23 @@ The **Agents** list in the sidebar shows **Needs you**, **Working**, **Done** an
 
 > Status appears only for agents that report it themselves. Hyper-0x does not guess it from the screen. An agent that doesn't report, an older version, or an agent inside tmux may show no status.
 
-## Helpers started by an agent
+## Sub-sessions beside the main session
 
-An agent can start a helper with `h0x-core run`. The helper is listed under the agent that started it. Click it to peek at its terminal. In terminal text, Ctrl+click (macOS: Cmd+click) on a live terminal address opens the same peek.
+Claude Code, Codex and OpenCode sessions in a Hyper-0x terminal are told how to open more sessions, each with its own worktree, for when you ask for them. How an agent does it depends on the agent and its model.
+
+When an agent starts another agent, the new session opens beside it: the main session on the left, the others in a column on the right, from the fourth on as tabs. Your keyboard, your zoom and the tab on screen stay as they are. If a pane would be narrower than 50 columns or lower than 10 rows, the session opens as a tab.
+
+- A session that an agent starts in the background with a task is asked to report back when it is done or stuck. In the Agents list, point at a session to read its last report.
+- Such a pane closes 10 seconds after its session has finished and reported, unless you have used it. The session keeps running and stays in the list.
+- Ctrl+Shift+S (macOS: Cmd+Shift+S) shows only the main session. Press it again to bring the others back.
+- In **Settings → Look**, under **New sessions**, you can turn off the split or the closing, and choose a layout: **Main on the left**, **Equal grid** or **Columns**.
+- A session 3 levels below the one you started cannot start more sessions.
+
+### Start one yourself
+
+Right-click a pane, or a row of the **Agents** list, and choose **New session from here…**. Pick an agent, and give it a name and a task if you like. In a git project it can have its own copy of the files. Claude Code, Codex, OpenCode and Gemini CLI get the task as their first message. For another agent the task is copied, so you can paste it there. **Rename**, in a row's menu, names a session.
+
+Other programs an agent starts with `h0x-core run` are listed under it too. Click one to peek at its terminal. In terminal text, Ctrl+click (macOS: Cmd+click) on a live terminal address opens the same peek.
 
 ## Sessions: pick up where you left off
 
@@ -261,7 +333,13 @@ What you say becomes text in your terminal, as if you had typed it. If you send 
 ## Turn it on
 
 1. Open **Settings → 0x Modes** and turn on **Voice typing**.
-2. Choose a speech model and press **Download**. Nothing is downloaded before that. The models are 50 to 740 MB and come from Hugging Face. Moonshine Small (199 MB, English) is the recommended one. For other languages, choose Whisper Base or Parakeet.
+2. Choose a speech model and press **Download**. Nothing is downloaded before that. The models are 32 to 740 MB and come from Hugging Face. If a download from there fails, Hyper-0x gets the same file from our copy on GitHub. Moonshine Small (199 MB, English) is the recommended one. For other languages, choose Whisper Base, Parakeet, Cohere Transcribe 2 Nano (14 languages, 528 MB) or a TinyASR model.
+
+TinyASR, by Telegram Messenger, is three models of about 32 to 39 MB. Each finds the language by itself:
+
+- **TinyASR European:** English, Spanish, Italian, Portuguese
+- **TinyASR Hindi:** Hindi, Marathi, Urdu
+- **TinyASR South Indian:** Tamil, Telugu, Kannada, Malayalam
 
 On Linux it needs the `libasound2` package.
 
@@ -273,7 +351,7 @@ Press Ctrl+Shift+M (macOS: Cmd+Shift+M) to start. Your words show on a small bar
 - Esc drops what is not typed yet.
 - If you type in that terminal yourself, the rest waits until you stop.
 
-Drag the bar anywhere in the window. Double-click it to put it back.
+Drag the bar anywhere in the window. Double-click it to put it back. The gear at its right end opens the voice settings.
 
 ## Three shortcut modes
 
@@ -378,6 +456,7 @@ Windows and Linux use the same keys. Plain Ctrl+letter goes to the program in yo
 | Start the agent in slot 1 to 9, in a new tab | Ctrl+Shift+1 to 9 | Ctrl+Shift+1 to 9 | Ctrl+Shift+1 to 9 |
 | Next agent | Alt+Down | Alt+Down | Cmd+] |
 | Previous agent | Alt+Up | Alt+Up | Cmd+[ |
+| Show only the main session | Ctrl+Shift+S | Ctrl+Shift+S | Cmd+Shift+S |
 
 ## Panes
 
@@ -564,11 +643,13 @@ Hyper-0x looks for new versions of the app and of `h0x-core` every hour and tell
 
 `h0x-core` updates without stopping your terminals.
 
+If you installed with Scoop, or with Homebrew on Linux, the app does not update itself. Update it with [Scoop or Homebrew](https://app.hyper0x.org/docs/installation/#other-ways-to-install).
+
 Turn off **Check for updates automatically** if you want to check only when you press **Check now**.
 
 ## Safety checks
 
-Each update must carry a signature from the Hyper-0x release key, or the app refuses it. Its checksum is checked before it is unpacked. If a new app version does not start within 60 seconds, Hyper-0x goes back to the one that worked and sends a failure report.
+Each update must carry a signature from the Hyper-0x release key, or the app refuses it. Its checksum is checked before it is unpacked. If a new app version does not start within 60 seconds, Hyper-0x goes back to the one that worked and sends a failure report. On Windows and Linux the app updates only in a folder of its own, and says so otherwise.
 
 ## If an update fails
 
@@ -669,7 +750,7 @@ In **Settings → Profile**, under **This session**, **Review session** looks ov
 
 ## Action checks for Claude Code
 
-`h0x-core` 0.1.31, which comes with Hyper-0x ADE 0.1.54, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
+`h0x-core` 0.1.33, which comes with Hyper-0x ADE 0.1.55, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
 
 1. Set `guard = "on"` in `~/.config/h0x-core/config.toml`. On Windows it is `%APPDATA%\h0x-core\config.toml`.
 2. Start a new Claude Code session in Hyper-0x. It needs Claude Code 2.1.295 or later.
@@ -802,6 +883,7 @@ Sent to PostHog, in the EU:
 - **The text of your prompts to agents**, after `h0x-core` removes secrets it finds, cut to 2,000 characters. File paths in it are shortened, but names of folders and files can remain. If it can't clean a prompt, it does not send it. No filter finds every secret, so turn analytics off if your prompts are sensitive.
 - Your answer to "How did you find Hyper-0x?", if you gave one.
 - Which sign-in service you used, if you sign in.
+- Sign-in: Each try at signing in, with one word for how it ended: `ok`, `cancelled`, `timeout`, `network`, `rejected`, `listener`, `storage` or `other`.
 - The time of each event.
 
 Like any internet service, PostHog sees your internet address when it receives the data, and can work out an approximate location from it, such as your country or city.
@@ -828,7 +910,7 @@ Your agents are separate programs. What they send to their model providers is be
 - Checking for and downloading updates from GitHub.
 - Signing in, if you choose to, which goes through pavii.tech and Google's sign-in service.
 - Remote machines over SSH, and phone or Telegram remote control, if you set them up.
-- Downloads you ask for, such as Safe agents, OpenCode from opencode.ai or the npm registry, or a speech model for voice typing from Hugging Face.
+- Downloads you ask for, such as Safe agents, OpenCode from opencode.ai or the npm registry, or a speech model for voice typing from Hugging Face or, if that fails, from our copy on GitHub.
 - Network requests made by mods you allow.
 
 ## This website
@@ -1387,7 +1469,7 @@ These numbers cover the entries on this page only.
 
 ## What does Hyper-0x ADE add?
 
-Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.54, for example:
+Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.55, for example:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) reads the calls Claude Code is about to make and logs the ones it flags. With **Block risky commands** on, it also stops some of them.
 - The skill and MCP check looks through your agents' skills and MCP servers and flags what you should read before you use it.
@@ -1455,7 +1537,7 @@ The names below are OWASP's. The explanation for coding agents and the first ste
 
 ## What does Hyper-0x cover?
 
-Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.54 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
+Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.55 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
 
 ## Limits
 
@@ -1515,7 +1597,7 @@ Read the command before you approve a delete, a push, a deployment, a payment or
 
 ## What does Hyper-0x add today?
 
-In Hyper-0x ADE 0.1.54:
+In Hyper-0x ADE 0.1.55:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off by default, checks Claude Code only and does not catch everything.
 - The skill and MCP check flags things to read. **Quarantine** stops Claude and Codex from loading a flagged skill.
@@ -1577,7 +1659,7 @@ It lowers the chance and the size of damage. It does not stop prompt injection, 
 
 ## With Hyper-0x
 
-Hyper-0x ADE 0.1.54 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
+Hyper-0x ADE 0.1.55 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
 
 ## Sources
 
