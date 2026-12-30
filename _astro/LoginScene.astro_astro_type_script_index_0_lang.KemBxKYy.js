@@ -1,0 +1,1 @@
+import{t}from"./live.BbxOh1WV.js";for(let e of document.querySelectorAll(`.ls[data-play]`))t(e,t=>e.classList.toggle(`playing`,t),.2);
