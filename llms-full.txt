@@ -184,7 +184,7 @@ Read the [Terms of Use](https://app.hyper0x.org/terms/) and the [Privacy Policy]
 
 A **Welcome to Hyper-0x** window opens over the app, with four pages.
 
-1. **Hyper-0x runs your terminals in the background.** Close the app and your agents keep working. Pick the appearance and size here.
+1. **Hyper-0x runs your terminals in the background.** When you close the app, you choose: close them or [keep them running](https://app.hyper0x.org/docs/spaces-tabs-panes/#when-you-close-the-window). Pick the appearance and size here.
 2. **Add your other machines.** Choose a host from your SSH settings, or press **Not now**.
 3. **Choose your panels.** Turn **Files**, **Changes**, **Sessions** and **To-do** on or off. You can also let Hyper-0x install OpenCode, a free coding agent.
 4. **Make it yours.** It asks once how you found Hyper-0x, which you can skip, and shows the key for the command palette. Press **Open a space** to start.
@@ -233,9 +233,18 @@ Press **+** to open the menu. Choose **Terminal**, an agent, or **New space**. C
 
 The command palette lists every action with its key: Ctrl+Shift+P (macOS: Cmd+Shift+P). **Go to…** jumps to a tab, space or agent: Ctrl+Shift+K (macOS: Cmd+P). All keys are on the [shortcuts page](https://app.hyper0x.org/docs/shortcuts/).
 
-## Closing the window keeps your terminals
+## When you close the window
 
-Your terminals run in `h0x-core`, not in the window. Close Hyper-0x and your agents keep working. Open it again and they are where you left them, as long as the computer is on.
+Your terminals run in `h0x-core`, not in the window. If any are running on this computer, Hyper-0x asks what to do with them:
+
+- **Close all terminals** frees memory. Agents and other programs stop.
+- **Keep them running** lets your agents go on working, as long as the computer is on.
+
+Tick **Remember my choice** to be asked only once. You can change it in **Settings → Look**, under **General**.
+
+If you closed them all, your spaces, tabs and panes come back when you open Hyper-0x again. The three terminals you used last start by themselves. The others start when you open their tab or press **Continue**. Agents continue their conversation if Hyper-0x knows it, and shells open in their folder. Other programs, such as a dev server, don't start again by themselves.
+
+> **Close all terminals** also ends [phone and Telegram access](https://app.hyper0x.org/docs/remote/#phone-or-web-panel) until you start it again in **Settings → Remote**. Terminals on your other machines keep running.
 
 ## Workspaces
 
@@ -576,6 +585,7 @@ Switch in **Settings → Look → Layout**, or press Ctrl+Shift+L (macOS: Cmd+Sh
 - **Scrollback lines per pane**: 10,000 unless you change it.
 - **Let programs copy to the clipboard**: off unless you turn it on.
 - **Keep this PC awake while agents work**.
+- **When I close the app**, under **General**: **Ask me**, **Close all terminals** or **Keep them running**. See [when you close the window](https://app.hyper0x.org/docs/spaces-tabs-panes/#when-you-close-the-window).
 
 ## Mods
 
@@ -604,6 +614,8 @@ The machine appears in the sidebar with its own spaces. Its terminals keep runni
 ## Phone or web panel
 
 Pairing needs you to be signed in.
+
+> If you close Hyper-0x with **Close all terminals**, phone and Telegram access ends too. Start it again in **Settings → Remote**. With **Keep them running** it goes on.
 
 1. Open **Settings → Remote**.
 2. Under **Phone / web panel**, choose how your phone reaches this computer:
@@ -750,7 +762,7 @@ In **Settings → Profile**, under **This session**, **Review session** looks ov
 
 ## Action checks for Claude Code
 
-`h0x-core` 0.1.34, which comes with Hyper-0x ADE 0.1.56, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
+`h0x-core` 0.1.36, which comes with Hyper-0x ADE 0.1.61, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
 
 1. Set `guard = "on"` in `~/.config/h0x-core/config.toml`. On Windows it is `%APPDATA%\h0x-core\config.toml`.
 2. Start a new Claude Code session in Hyper-0x. It needs Claude Code 2.1.295 or later.
@@ -965,7 +977,7 @@ You need about 600 MB free on the drive where Hyper-0x is installed. **Settings 
 
 ## Terminals are still running after I closed Hyper-0x
 
-That is how it works: `h0x-core` keeps them running so agents can finish. To end one, close its pane, tab or space. To end all of them, run this in a terminal outside Hyper-0x:
+With **Keep them running**, `h0x-core` keeps them going so agents can finish. To end them when you close the app, choose **Close all terminals**. If Hyper-0x no longer asks, change **When I close the app** in **Settings → Look**. To end one, close its pane, tab or space. To end all of them without the app, run this in a terminal outside Hyper-0x:
 
 ```sh
 h0x-core server stop
@@ -982,7 +994,7 @@ Facts read from each project's own pages on 25 December 2026. “Not stated” m
 | **What it is** | Desktop app that runs coding agents in terminals | Multiplexer for agentic work | Terminal multiplexer that runs inside a terminal | Multiplexer that runs in a terminal or its own window | “Agentic Development Environment” | Mac app that runs coding agents in parallel |
 | **Runs on** | Windows 10/11 x64, macOS on Apple Silicon, Linux x86_64 and aarch64 with a desktop | Native app: macOS 14 or later. A nightly docs page describes a terminal version for macOS, Linux and Windows | OpenBSD, FreeBSD, NetBSD, Linux, macOS, Solaris | Linux, macOS, Windows | Mac, Windows, Linux | Mac |
 | **Agents** | Claude Code, Codex, OpenCode, Gemini CLI and others that run in a terminal | Claude Code, Codex, Gemini, OpenCode, Amp, Aider and more | Not stated | Agent inbox for Claude Code, Codex, OpenCode, Pi, goose, Copilot CLI, Qwen, Crush, Droid | Cloud and local agents | Claude Code, Codex, Cursor, OpenCode and more |
-| **Keeps running after you close the window** | Yes, its background program h0x-core keeps your terminals running | Site and README differ | Yes, you detach and reattach | Yes. Sessions can also be resurrected after a reboot | Not stated | Not stated |
+| **Keeps running after you close the window** | Yes, if you choose it: its background program h0x-core keeps your terminals running | Site and README differ | Yes, you detach and reattach | Yes. Sessions can also be resurrected after a reboot | Not stated | Not stated |
 | **Remote** | SSH machines, phone and Telegram | cmux ssh, iOS beta | Detach and reattach | Web client and SSH | Not stated | Not stated |
 | **Agent status** | Needs you, done, working, idle, for agents that report it | Notification rings, terminal notification codes and hooks | Not stated | Needs you, working, done, failed | Not stated | Not stated |
 | **Security checks** | Safe agents (Claude Code) and a skill and MCP check, both off until you turn them on. Not a sandbox | Not stated | Not stated | Not stated | Team agent permissions, secret redaction, SSO, SOC 2 Type 2 | A git worktree per workspace. Its docs say this is “not a security boundary” |
@@ -1122,7 +1134,7 @@ Hyper-0x is a desktop app that runs your coding agents in terminals. You install
 - The **Agents** list shows **Needs you**, **Working**, **Done** and **Idle**, for agents that report their status.
 - Right-click a space and choose **New worktree**. Later, **Merge worktree** and **Remove worktree**.
 - The **Sessions** panel lists past sessions so you can resume one.
-- Your terminals keep running when you close the window, as long as the computer is on.
+- When you close the window, you can keep your terminals running, as long as the computer is on.
 
 The details are in [run several coding agents in parallel](https://app.hyper0x.org/docs/running-agents/) and [files and changes](https://app.hyper0x.org/docs/files-and-changes/).
 
@@ -1137,7 +1149,7 @@ Checked on 26 December 2026.
 
 Source: https://app.hyper0x.org/docs/terminal-multiplexer-for-ai-agents/
 
-Yes. Every terminal window, tab or pane can run its own Claude Code session. A terminal multiplexer also keeps them running when you close the terminal or lose the connection, and which one fits depends on where your agents run: tmux or Zellij on a server, cmux on a Mac, or Hyper-0x if you want a desktop app.
+Yes. Every terminal window, tab or pane can run its own Claude Code session. A terminal multiplexer can also keep them running when you close the terminal or lose the connection, and which one fits depends on where your agents run: tmux or Zellij on a server, cmux on a Mac, or Hyper-0x if you want a desktop app.
 
 ## Do it without Hyper-0x
 
@@ -1181,7 +1193,7 @@ There is a longer [comparison](https://app.hyper0x.org/docs/compare/), with Warp
 ## What Hyper-0x adds
 
 - Split right with Ctrl+Shift+O (macOS: Cmd+D) and down with Ctrl+Shift+E (macOS: Cmd+Shift+D).
-- Terminals run in a background program, so closing the window does not end your agents.
+- Terminals run in a background program, so your agents can go on when you close the window.
 - The **Agents** list says who needs you, for agents that report it.
 - Files, changes and worktrees sit beside the terminals.
 - You can [add another machine over SSH](https://app.hyper0x.org/docs/remote/).
@@ -1469,7 +1481,7 @@ These numbers cover the entries on this page only.
 
 ## What does Hyper-0x ADE add?
 
-Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.56, for example:
+Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.61, for example:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) reads the calls Claude Code is about to make and logs the ones it flags. With **Block risky commands** on, it also stops some of them.
 - The skill and MCP check looks through your agents' skills and MCP servers and flags what you should read before you use it.
@@ -1537,7 +1549,7 @@ The names below are OWASP's. The explanation for coding agents and the first ste
 
 ## What does Hyper-0x cover?
 
-Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.56 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
+Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.61 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
 
 ## Limits
 
@@ -1597,7 +1609,7 @@ Read the command before you approve a delete, a push, a deployment, a payment or
 
 ## What does Hyper-0x add today?
 
-In Hyper-0x ADE 0.1.56:
+In Hyper-0x ADE 0.1.61:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off by default, checks Claude Code only and does not catch everything.
 - The skill and MCP check flags things to read. **Quarantine** stops Claude and Codex from loading a flagged skill.
@@ -1659,7 +1671,7 @@ It lowers the chance and the size of damage. It does not stop prompt injection, 
 
 ## With Hyper-0x
 
-Hyper-0x ADE 0.1.56 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
+Hyper-0x ADE 0.1.61 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
 
 ## Sources
 
