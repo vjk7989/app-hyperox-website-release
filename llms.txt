@@ -8,7 +8,8 @@
 - Hyper-0x is designed around blockchain security in three places: masking personal data (PII) before it leaves the computer, enforcing rules on what an agent may do, and keeping a record that shows a later change. The design builds on the Hyper 0X blockchain. See the roadmap for where each part stands, from available now to coming soon: https://app.hyper0x.org/#roadmap
 - Install on macOS or Linux: `curl -fsSL https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.sh | sh`
 - Install in Windows PowerShell: `irm https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest/download/install.ps1 | iex`
-- Install with npm (Windows, macOS and Linux, with Node.js): `npx hyper-0x-ade`, `bunx hyper-0x-ade`, `pnpm dlx hyper-0x-ade`, `yarn dlx hyper-0x-ade`
+- Install with npm (Windows, macOS and Linux, with Node.js): `npx hyper-0x-ade`, `pnpm dlx hyper-0x-ade`, `yarn dlx hyper-0x-ade`
+- Install with Bun (Windows, macOS and Linux): `bunx hyper-0x-ade`
 - Install with Homebrew (macOS and Linux): `brew install hyper-0x/tap/hyper-0x-ade`
 - Install with Scoop (Windows): `scoop bucket add hyper-0x https://github.com/hyper-0x/scoop-bucket`, `scoop install hyper-0x/hyper-0x-ade`
 - Release files: https://github.com/hyper-0x/h0x-ADE-Releases/releases/latest

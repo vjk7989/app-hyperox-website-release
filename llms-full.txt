@@ -25,7 +25,7 @@ Git is needed for the Changes panel and worktrees, and SSH for remote machines. 
 
 You don't need administrator rights.
 
-> Hyper-0x was called HyperOx before. In version 0.1.55 the download files, the Start menu entry and the Mac app have that name. It is the same app. Some people write the name as hyper0x.
+> Hyper-0x was called HyperOx before. In version 0.1.56 the download files, the Start menu entry and the Mac app have that name. It is the same app. Some people write the name as hyper0x.
 
 ## What the script does
 
@@ -750,7 +750,7 @@ In **Settings → Profile**, under **This session**, **Review session** looks ov
 
 ## Action checks for Claude Code
 
-`h0x-core` 0.1.33, which comes with Hyper-0x ADE 0.1.55, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
+`h0x-core` 0.1.34, which comes with Hyper-0x ADE 0.1.56, can check each action before Claude Code runs it. This is separate from Safe agents, and it is off by default.
 
 1. Set `guard = "on"` in `~/.config/h0x-core/config.toml`. On Windows it is `%APPDATA%\h0x-core\config.toml`.
 2. Start a new Claude Code session in Hyper-0x. It needs Claude Code 2.1.295 or later.
@@ -1469,7 +1469,7 @@ These numbers cover the entries on this page only.
 
 ## What does Hyper-0x ADE add?
 
-Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.55, for example:
+Updating the tool closes the hole. Hyper-0x ADE adds a second layer around the agents you run in it. It is separate from the fixes on this page, so update first. You can turn on more checks in version 0.1.56, for example:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) reads the calls Claude Code is about to make and logs the ones it flags. With **Block risky commands** on, it also stops some of them.
 - The skill and MCP check looks through your agents' skills and MCP servers and flags what you should read before you use it.
@@ -1537,7 +1537,7 @@ The names below are OWASP's. The explanation for coding agents and the first ste
 
 ## What does Hyper-0x cover?
 
-Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.55 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
+Hyper-0x ADE adds a second layer beside the steps above. In version 0.1.56 you can turn on checks such as [Safe agents](https://app.hyper0x.org/docs/agent-security/), which logs or blocks some risky Claude Code calls, and a skill and MCP check that flags things for you to read. They help with parts of these risks, and the steps above still matter.
 
 ## Limits
 
@@ -1597,7 +1597,7 @@ Read the command before you approve a delete, a push, a deployment, a payment or
 
 ## What does Hyper-0x add today?
 
-In Hyper-0x ADE 0.1.55:
+In Hyper-0x ADE 0.1.56:
 
 - [Safe agents](https://app.hyper0x.org/docs/agent-security/) logs risky Claude Code calls, and with **Block risky commands** on it stops some of them. It is off by default, checks Claude Code only and does not catch everything.
 - The skill and MCP check flags things to read. **Quarantine** stops Claude and Codex from loading a flagged skill.
@@ -1659,7 +1659,7 @@ It lowers the chance and the size of damage. It does not stop prompt injection, 
 
 ## With Hyper-0x
 
-Hyper-0x ADE 0.1.55 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
+Hyper-0x ADE 0.1.56 adds optional help for some steps: [Safe agents](https://app.hyper0x.org/docs/agent-security/) for Claude Code calls, a skill and MCP check, and worktrees from the space menu. The checks are off until you turn them on, and Hyper-0x is not a sandbox. The settings are in [use Claude Code and Codex more safely](https://app.hyper0x.org/docs/safer-agents/).
 
 ## Sources
 
