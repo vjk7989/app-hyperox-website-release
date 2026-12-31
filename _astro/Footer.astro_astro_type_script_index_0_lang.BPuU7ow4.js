@@ -1,0 +1,1 @@
+import{t}from"./wake-light.C5UDCcKp.js";var e=document.querySelector(`.foot .word > div`),n=matchMedia(`(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`),r=()=>e.classList.toggle(`dim`,n.matches);n.addEventListener(`change`,r),r(),t(e,t=>t.pointerType===`mouse`&&n.matches,[`pointermove`],e.querySelector(`svg`));
